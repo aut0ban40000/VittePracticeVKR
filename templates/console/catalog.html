@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head split-heading">
+    <h1>{{ title }}</h1>
+    <a class="button" href="{% url 'manage-section-new' section %}">{{ spec.new_label }}</a>
+  </div>
+  <form method="get" class="filters filters-compact">
+    <div class="field"><label for="q">Поиск по названию</label><input id="q" name="q" type="search" value="{{ term }}" maxlength="100"></div>
+    <div class="filter-actions"><button class="button" type="submit">Найти</button></div>
+  </form>
+  <ul class="ticket-list">
+    {% for item in entries %}
+      <li>
+        <div>
+          <a href="{% url 'manage-section-edit' section item.pk %}">{{ item.title }}</a>
+          {% if section == "programs" %}
+            <small>{{ item.code }} · {{ item.level }}{% if not item.published %} · Скрыто{% endif %}</small>
+          {% elif section == "sources" %}
+            <small>{{ item.status }} · {{ item.checked_on|date:"d.m.Y" }}</small>
+          {% else %}
+            <small>{{ item.get_kind_display }} · {{ item.source.title }}</small>
+          {% endif %}
+        </div>
+        <a class="compact-link" href="{% url 'manage-section-edit' section item.pk %}">Изменить<span class="visually-hidden"> {{ item.title }}</span></a>
+      </li>
+    {% empty %}
+      <li class="empty">Записей по этим условиям нет.</li>
+    {% endfor %}
+  </ul>
+  {% include "parts/pagination.html" with result_page=entries %}
+{% endblock %}

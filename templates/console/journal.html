@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head split-heading">
+    <div><h1>Журнал изменений</h1><p class="lead">Действия администраторов в справочнике и настройках доступа.</p></div>
+    <a class="button button-outline" href="{% url 'manage-feedback' %}">Открыть отзывы</a>
+  </div>
+  <ul class="calendar-list">
+    {% for item in entries %}
+      <li>
+        <time datetime="{{ item.happened_at|date:'c' }}">{{ item.happened_at|date:"d.m.Y, H:i" }}</time>
+        <div><strong>{{ item.action }}</strong><small>{{ item.target }} · {{ item.actor.username }}</small></div>
+      </li>
+    {% empty %}
+      <li>Записей пока нет.</li>
+    {% endfor %}
+  </ul>
+  {% include "parts/pagination.html" with result_page=entries %}
+{% endblock %}

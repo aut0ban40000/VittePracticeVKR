@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head"><h1>Отзывы о справочнике</h1><p class="lead">Замечания к содержанию и работе сайта.</p></div>
+  {% for item in entries %}
+    <article class="section-block article-width">
+      <h2>Отзыв № {{ item.pk }}</h2>
+      <p class="fine">{{ item.created_at|date:"d.m.Y, H:i" }} · {{ item.get_status_display }}{% if item.demo %} · Учебный{% endif %}</p>
+      <div class="prose-text">{{ item.text }}</div>
+      {% if item.contact %}<p>Для связи: <a href="mailto:{{ item.contact }}">{{ item.contact }}</a></p>{% endif %}
+      {% if item.status == "new" %}
+        <form method="post" action="{% url 'manage-feedback-review' item.pk %}" class="actions">
+          {% csrf_token %}
+          <button type="submit" class="button button-outline">Отметить просмотренным</button>
+        </form>
+      {% endif %}
+    </article>
+  {% empty %}
+    <p>Отзывов пока нет.</p>
+  {% endfor %}
+  {% include "parts/pagination.html" with result_page=entries %}
+{% endblock %}

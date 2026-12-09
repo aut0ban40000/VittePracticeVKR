@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head"><h1>{{ title }}</h1>{% if outline %}<p class="lead">{{ outline }}</p>{% endif %}</div>
+  <form method="post" class="editor-form">
+    {% csrf_token %}
+    {% include "parts/form.html" %}
+    <div class="actions">
+      <button class="button" type="submit">Сохранить</button>
+      <a href="{% url back %}">Отменить</a>
+    </div>
+  </form>
+{% endblock %}

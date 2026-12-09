@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head"><h1>Пользователи</h1><p class="lead">Управляйте ролями и доступом к сервису.</p></div>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Учетные записи">
+    <table>
+      <thead><tr><th scope="col">Учетная запись</th><th scope="col">Роль</th><th scope="col">Вход</th><th scope="col">Действие</th></tr></thead>
+      <tbody>
+        {% for account in accounts %}
+          <tr>
+            <td><strong>{{ account.first_name|default:account.username }}</strong><small>{{ account.username }}{% if account.membership.demo %} · Учебная{% endif %}</small></td>
+            <td>{{ account.membership.get_role_display|default:"Роль не назначена" }}</td>
+            <td>{% if account.is_active %}Разрешен{% else %}Отключен{% endif %}</td>
+            <td>{% if account.membership %}<a href="{% url 'manage-user-edit' account.pk %}">Изменить<span class="visually-hidden"> учетную запись {{ account.username }}</span></a>{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "parts/pagination.html" with result_page=accounts %}
+{% endblock %}
