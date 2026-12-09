@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: muiv-consult
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements-host.txt && python manage.py collectstatic --noinput
+    startCommand: sh scripts/start_host.sh
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: MUIV_DEMO_MODE
+        value: "1"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: MUIV_AUTHOR
+        sync: false
+      - key: MUIV_OPERATOR_USERNAME
+        sync: false
+      - key: MUIV_OPERATOR_PASSWORD
+        sync: false

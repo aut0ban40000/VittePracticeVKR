@@ -20,6 +20,9 @@ if not SECRET_KEY or (not DEBUG and len(SECRET_KEY) < 50):
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]", "testserver"] if DEBUG else []
 ALLOWED_HOSTS += os.environ.get("DJANGO_ALLOWED_HOSTS", "").split()
 CSRF_TRUSTED_ORIGINS = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split()
+if render_host := os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
+    ALLOWED_HOSTS.append(render_host)
+    CSRF_TRUSTED_ORIGINS.append("https://" + render_host)
 
 INSTALLED_APPS = [
     "django.contrib.auth",
