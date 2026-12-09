@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import F
@@ -23,7 +24,7 @@ def open_ticket(user, fields, demo_mode):
     return ticket
 
 def locked(ticket, actor, role):
-    user = type(actor).objects.select_for_update().get(pk=actor.pk)
+    user = get_user_model().objects.select_for_update().get(pk=actor.pk)
     if not user.is_active or not Membership.objects.filter(user=user, role=role).exists():
         raise PermissionDenied
     return Ticket.objects.select_for_update().get(pk=ticket.pk)
