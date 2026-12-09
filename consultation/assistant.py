@@ -31,6 +31,8 @@ def client_for(config):
 def anonymized_intent(text):
     """Формируем обезличенную формулировку по теме. Сырой текст за пределы сервиса не уходит."""
     text = text.casefold().replace("ё", "е")
+    if re.search(r"копи[яию]|оригинал", text) and re.search(r"аттестат|диплом|образовани|документ", text):
+        return "document", "Что в памятке сказано о копии и оригинале документа об образовании при подаче заявления?"
     keywords = (
         ("price", r"стоимост|сколько\s+стоит|цена|тариф|оплат", "Где проверить стоимость обучения?"),
         ("calendar", r"срок|дата|дедлайн|до какого|когда", "Где проверить сроки приема?"),
@@ -91,7 +93,7 @@ def validate_answer(raw, allowed):
         return Answer("handoff", HANDOFF, tuple(allowed[key] for key in dict.fromkeys(ids)))
     return Answer(status, message.strip(), tuple(allowed[key] for key in dict.fromkeys(ids)))
 
-def answer_question(text, direction):
+def answer_question(text, direction, study_form="", campaign=None):
     config = GigaChatConfig.from_env()
     kind, question = anonymized_intent(text)
     fixed_links = {"price": "price_page", "calendar": "rules", "exam": "exam_list"}
@@ -108,8 +110,8 @@ def answer_question(text, direction):
     context = {
         "question": question,
         "direction": str(direction) if direction else None,
-        "form": None,
-        "campaign": None,
+        "form": study_form or None,
+        "campaign": {"year": campaign.label, "archived": campaign.archived} if campaign else None,
         "source_fragments": [{"source_id": source.key, "text": text} for source, text in matches],
     }
     try:

@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
-from admissions.models import Direction, Source
+from admissions.models import Campaign, Direction, Source, Tuition
 from consultation.models import Ticket, Topic
 
 User = get_user_model()
@@ -99,6 +99,9 @@ class AssistantForm(forms.Form):
         label="Программа", queryset=Direction.objects.none(), required=False,
         empty_label="Общий вопрос",
     )
+    study_form = forms.ChoiceField(label="Форма обучения", required=False)
+    campaign = forms.ModelChoiceField(label="Кампания приема", required=False,
+                                      queryset=Campaign.objects.none(), empty_label="Не выбрана")
     body = forms.CharField(
         label="Вопрос помощнику", max_length=600,
         help_text="Напишите только вопрос о поступлении. Не вводите имя, контакты и номера документов.",
@@ -109,3 +112,22 @@ class AssistantForm(forms.Form):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["direction"].queryset = Direction.objects.filter(published=True)
+        tariffs = Tuition.objects.filter(source__official=True, source__confirmed=True, direction__published=True)
+        self.fields["study_form"].choices = [("", "Не выбрана"), *[
+            (name, name) for name in tariffs.order_by("form").values_list("form", flat=True).distinct()
+        ]]
+        self.fields["campaign"].queryset = Campaign.objects.filter(
+            tuition__in=tariffs,
+        ).distinct()
+
+    def clean(self):
+        cleaned = super().clean()
+        direction, study_form, campaign = (cleaned.get(name) for name in ("direction", "study_form", "campaign"))
+        if study_form and direction:
+            tariffs = Tuition.objects.filter(direction=direction, form=study_form,
+                                              source__official=True, source__confirmed=True)
+            if campaign:
+                tariffs = tariffs.filter(campaign=campaign)
+            if not tariffs.exists():
+                self.add_error("study_form", "Для выбранной программы или года форма не подтверждена.")
+        return cleaned

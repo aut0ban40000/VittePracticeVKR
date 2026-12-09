@@ -4,6 +4,7 @@
     <p class="eyebrow">{{ direction.code }} · {{ direction.level }} · {{ direction.campus }}</p>
     <h1>{{ title }}</h1>
     {% if selected %}<p class="lead">Направление «{{ direction.title }}»</p>{% endif %}
+    <p class="mobile-program-action"><a href="{% url 'new-ticket' %}?program={{ direction.code|urlencode }}">Задать вопрос консультанту</a></p>
   </div>
   <div class="reading-layout">
     <div class="reading-main">

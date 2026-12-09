@@ -122,7 +122,7 @@ button, summary { cursor: pointer; }
   text-underline-offset: .22em;
 }
 .public-nav { background: var(--surface); border-bottom: 1px solid var(--line); }
-.page-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .95rem; padding-block: .35rem; }
+.page-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .59rem; padding-block: .35rem; }
 .page-nav a {
   padding: .42rem .05rem;
   color: var(--navy);
@@ -422,4 +422,9 @@ td time { white-space: normal; }
   .welcome-copy, .welcome-side { padding: 1rem; }
   .desk-neighbors { padding: .8rem; }
   .main-content { padding-bottom: 2rem; }
+}
+
+.mobile-program-action { display: none; }
+@media (max-width: 49rem) {
+  .mobile-program-action { display: block; margin-top: .75rem; }
 }

@@ -126,7 +126,8 @@ def assistant(request):
     result = None
     if request.method == "POST" and form.is_valid():
         if workflow.consume_daily(f"assistant:{request.user.pk}", settings.ASSISTANT_DAILY_LIMIT):
-            result = answer_question(form.cleaned_data["body"], form.cleaned_data["direction"])
+            info = form.cleaned_data
+            result = answer_question(info["body"], info["direction"], info["study_form"], info["campaign"])
         else:
             result = Answer("handoff", "Лимит вопросов помощнику на сегодня достигнут. "
                                        "Вы можете отправить вопрос консультанту.")
