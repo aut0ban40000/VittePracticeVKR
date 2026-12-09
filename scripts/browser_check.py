@@ -50,7 +50,7 @@ def runtime_env(database):
     env = os.environ.copy()
     for name in ("DATABASE_URL", "GIGACHAT_CREDENTIALS", "DJANGO_SECRET_KEY"):
         env.pop(name, None)
-    env.update(DJANGO_DEBUG="1", MUIV_DEMO_MODE="1", MUIV_SQLITE_PATH=str(database))
+    env.update(DJANGO_LOCAL_MODE="1", DJANGO_DEBUG="0", MUIV_DEMO_MODE="1", MUIV_SQLITE_PATH=str(database))
     return env
 
 def choose_port():
@@ -176,7 +176,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--application-python", default=sys.executable)
     parser.add_argument("--chromium-path")
-    parser.add_argument("--engine", choices=("chromium", "firefox", "msedge", "yandex"), default="chromium")
+    parser.add_argument("--engine", choices=("chromium", "chrome", "firefox", "msedge", "yandex"), default="chromium")
     parser.add_argument("--browser-path")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
@@ -194,7 +194,7 @@ def main():
         manage("init_demo")
         with (Path(scratch) / "server.log").open("w+", encoding="utf-8") as log:
             server = subprocess.Popen(
-                [python, "manage.py", "runserver", origin.split("://")[1], "--noreload"],
+                [python, "manage.py", "runserver", origin.split("://")[1], "--noreload", "--insecure"],
                 cwd=ROOT, env=env, stdout=log, stderr=log,
             )
             try:
@@ -210,7 +210,7 @@ def main():
                     capture(browser, origin, {"width": 1440, "height": 1000}, output)
                     capture(browser, origin, {"width": 390, "height": 844}, output)
                     journey(browser, origin)
-                    print(f"{args.engine} {browser.version}: 41 экранная проверка на каждой ширине, "
+                    print(f"{args.engine} {browser.version}: 41 экран на каждой ширине, "
                           "клавиатура, консультация, права, DOCX/XLSX и отказ помощника — успешно.")
                     browser.close()
             except Exception:

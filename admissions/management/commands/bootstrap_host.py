@@ -13,8 +13,8 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        if settings.DEBUG or settings.DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
-            raise CommandError("Стенд запускается с DJANGO_DEBUG=0 и постоянной базой PostgreSQL.")
+        if settings.LOCAL_MODE or settings.DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
+            raise CommandError("Стенд запускается с DJANGO_LOCAL_MODE=0 и постоянной базой PostgreSQL.")
         if not Source.objects.exists():
             call_command("load_reference", stdout=self.stdout)
         if not Topic.objects.exists():

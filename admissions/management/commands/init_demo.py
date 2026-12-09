@@ -21,7 +21,7 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
-        if not settings.DEBUG or not settings.DEMO_MODE:
+        if not settings.LOCAL_MODE or not settings.DEMO_MODE:
             raise CommandError("Команда доступна только на локальном учебном стенде.")
         call_command("load_reference", stdout=self.stdout)
         call_command("init_consultations", stdout=self.stdout)

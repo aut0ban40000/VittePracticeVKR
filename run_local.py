@@ -47,7 +47,8 @@ def main():
     import django
 
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "muiv.settings")
-    os.environ.setdefault("DJANGO_DEBUG", "1")
+    os.environ["DJANGO_LOCAL_MODE"] = "1"
+    os.environ.setdefault("DJANGO_DEBUG", "0")
     os.environ.setdefault("MUIV_DEMO_MODE", "1")
     os.environ.setdefault("MUIV_SQLITE_PATH", str(HERE / "db.sqlite3"))
     django.setup()
@@ -63,7 +64,7 @@ def main():
         timer = Timer(.9, webbrowser.open, args=(f"http://{address}/",))
         timer.daemon = True
         timer.start()
-    call_command("runserver", address, use_reloader=False)
+    call_command("runserver", address, use_reloader=False, insecure_serving=True)
 
 if __name__ == "__main__":
     main()

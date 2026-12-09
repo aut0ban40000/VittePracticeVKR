@@ -9,15 +9,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 def enabled(name, default="0"):
     return os.environ.get(name, default) == "1"
 
-DEBUG = enabled("DJANGO_DEBUG", "1")
-DEMO_MODE = enabled("MUIV_DEMO_MODE", "1" if DEBUG else "0")
+LOCAL_MODE = enabled("DJANGO_LOCAL_MODE", "1")
+DEBUG = LOCAL_MODE and enabled("DJANGO_DEBUG")
+DEMO_MODE = enabled("MUIV_DEMO_MODE", "1" if LOCAL_MODE else "0")
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
-if DEBUG and not SECRET_KEY:
+if LOCAL_MODE and not SECRET_KEY:
     SECRET_KEY = "local-development-only-muiv-consult-not-for-deployment"
-if not SECRET_KEY or (not DEBUG and len(SECRET_KEY) < 50):
+if not SECRET_KEY or (not LOCAL_MODE and len(SECRET_KEY) < 50):
     raise ImproperlyConfigured("Для размещения укажите DJANGO_SECRET_KEY длиной от 50 символов.")
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]", "testserver"] if DEBUG else []
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]", "testserver"] if LOCAL_MODE else []
 ALLOWED_HOSTS += os.environ.get("DJANGO_ALLOWED_HOSTS", "").split()
 CSRF_TRUSTED_ORIGINS = os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split()
 if render_host := os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
@@ -43,7 +44,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "muiv.middleware.ResponseHeadersMiddleware",
 ]
-if not DEBUG:
+if not LOCAL_MODE:
     MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 
 ROOT_URLCONF = "muiv.urls"
@@ -101,7 +102,7 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
-if not DEBUG:
+if not LOCAL_MODE:
     STORAGES = {
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
@@ -113,12 +114,12 @@ SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 DATA_UPLOAD_MAX_MEMORY_SIZE = 128 * 1024
 MUIV_AUTHOR = os.environ.get("MUIV_AUTHOR", "").strip()
 ASSISTANT_DAILY_LIMIT = 12
-if not DEBUG:
+if not LOCAL_MODE:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = 86400
+    SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
 CSRF_FAILURE_VIEW = "muiv.pages.csrf_failure"

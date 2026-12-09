@@ -9,6 +9,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.14.10
+      - key: DJANGO_LOCAL_MODE
+        value: "0"
       - key: DJANGO_DEBUG
         value: "0"
       - key: MUIV_DEMO_MODE
