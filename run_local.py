@@ -6,7 +6,7 @@ import sys
 import webbrowser
 from pathlib import Path, PurePosixPath
 from threading import Timer
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 REQUIRED_PYTHON = (3, 14, 10)
 HERE = Path(__file__).resolve().parent
@@ -41,7 +41,7 @@ def main():
     if args.gigachat_example and not os.getenv("GIGACHAT_CREDENTIALS"):
         try:
             import_example_key(args.gigachat_example)
-        except (OSError, ValueError, SyntaxError):
+        except (OSError, BadZipFile, ValueError, SyntaxError):
             parser.error("Не удалось прочитать присланный пример GigaChat.")
     from django.core.management import call_command
     import django
