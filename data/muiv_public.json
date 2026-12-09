@@ -1,0 +1,1550 @@
+{
+  "metadata": {
+    "region": "Москва, головной вуз",
+    "level": "Бакалавриат и специалитет",
+    "snapshot_on": "2026-12-09",
+    "target_python": "3.14.10",
+    "django": "5.2 LTS",
+    "tuition_year": "2026/2027"
+  },
+  "tables": {
+    "sources": [
+      {
+        "id": "catalog",
+        "title": "Направления подготовки — Москва",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "commission",
+        "title": "Приемная комиссия бакалавриата и специалитета",
+        "url": "https://www.muiv.ru/abitur/bachelor/priemnaya-komissiya/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "roadmap",
+        "title": "Как поступить на бакалавриат и специалитет",
+        "url": "https://www.muiv.ru/abitur/bachelor/roadmap/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": "Опубликованная памятка на 2026/2027 учебный год."
+      },
+      {
+        "id": "applicants",
+        "title": "Абитуриенту",
+        "url": "https://www.muiv.ru/abitur/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "home",
+        "title": "Официальный сайт МУИВ",
+        "url": "https://www.muiv.ru/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "rules",
+        "title": "Правила приема",
+        "url": "https://www.muiv.ru/abitur/bachelor/pravila-priema/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": "Содержимое полного комплекта правил повторно не извлечено."
+      },
+      {
+        "id": "exam_list",
+        "title": "Перечень вступительных испытаний",
+        "url": "https://www.muiv.ru/abitur/bachelor/exam/list/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "exam_scores",
+        "title": "Минимальные баллы",
+        "url": "https://www.muiv.ru/abitur/bachelor/exam/minimum/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "seats",
+        "title": "Количество мест",
+        "url": "https://www.muiv.ru/abitur/bachelor/number/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "price_page",
+        "title": "Сроки и стоимость обучения",
+        "url": "https://www.muiv.ru/abitur/bachelor/price/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "paid_edu",
+        "title": "Платные образовательные услуги",
+        "url": "https://www.muiv.ru/sveden/paid_edu/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "order_89",
+        "title": "Приказ ректора № 89 от 27.03.2026",
+        "url": "https://muiv.ru/upload/iblock/af1/brt2uc9bxhwp0pggh6xrfmo007auc3cv/Pr.89.-O-stoimosti-platnykh-uslug-za-obuchenie-na-1-kurse-po-progr.VO-v-2026_2027-uch.g..pdf",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на документ",
+        "note": "Оригинал приказа недоступен для сохранения. Номер подтвержден заголовком приложения, дата указана в указателе источников Lancman."
+      },
+      {
+        "id": "order_89_annex_1",
+        "title": "Приложение № 1 к приказу № 89",
+        "url": "https://www.muiv.ru/upload/iblock/460/bp2eds5t5a386jzhd4vtg779oufmo3qb/Prilozhenie-_-1.-Gol.Vuz-_Bakalavr_-Spetsialist_-_-1-kurs.pdf",
+        "checked_on": "2026-12-09",
+        "status": "проверено по странице PDF",
+        "note": "Головной вуз, первый курс, 2026/2027. Суммы в рублях за один семестр. Сохранить исходные байты PDF не удалось."
+      },
+      {
+        "id": "common",
+        "title": "Основные сведения",
+        "url": "https://www.muiv.ru/sveden/common/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "structure",
+        "title": "Структура и органы управления",
+        "url": "https://www.muiv.ru/sveden/struct/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "regulations",
+        "title": "Документы образовательной организации",
+        "url": "https://www.muiv.ru/sveden/document/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "infrastructure",
+        "title": "Материально-техническое обеспечение",
+        "url": "https://www.muiv.ru/sveden/objects/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "education",
+        "title": "Образование",
+        "url": "https://www.muiv.ru/sveden/education/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": ""
+      },
+      {
+        "id": "portal",
+        "title": "Публичная страница персонального портала МУИВ",
+        "url": "https://online.muiv.ru/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "exam_portal",
+        "title": "Публичная страница платформы вступительных испытаний",
+        "url": "https://pk.muiv.ru/admin/tool/dataprivacy/summary.php",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "enrolment_orders",
+        "title": "Приказы о зачислении, переводе и восстановлении",
+        "url": "https://www.muiv.ru/abitur/bachelor/priemnaya-komissiya/orders/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка на официальный раздел",
+        "note": "Персональные сведения из приказов не выгружались."
+      },
+      {
+        "id": "secondary_program",
+        "title": "Lancman School — 38.03.05 «Цифровой дизайн и веб-разработка»",
+        "url": "https://vuz.lancmanschool.ru/vuzy/muiv/programmy/38-03-05",
+        "checked_on": "2026-12-09",
+        "status": "вторичный источник",
+        "note": "Данные об экзаменах и местах требуют сверки с МУИВ."
+      },
+      {
+        "id": "secondary_university",
+        "title": "Lancman School — МУИВ и ссылки на первичные источники",
+        "url": "https://vuz.lancmanschool.ru/vuzy/muiv",
+        "checked_on": "2026-12-09",
+        "status": "вторичный источник",
+        "note": ""
+      },
+      {
+        "id": "django",
+        "title": "Django 5.2 — поддержка версий Python",
+        "url": "https://docs.djangoproject.com/en/5.2/faq/install/#what-python-version-can-i-use-with-django",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "python",
+        "title": "Python 3.14.10",
+        "url": "https://www.python.org/downloads/release/python-31410/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "pythonanywhere",
+        "title": "Версии Python на PythonAnywhere",
+        "url": "https://help.pythonanywhere.com/pages/PythonVersions",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "render_python",
+        "title": "Настройка версии Python на Render",
+        "url": "https://render.com/docs/python-version",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "render_free",
+        "title": "Ограничения бесплатного тарифа Render",
+        "url": "https://render.com/docs/free",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "dir_38_03_05",
+        "title": "Бизнес-информатика",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/biznes-informatika/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "dir_38_03_04",
+        "title": "Государственное и муниципальное управление",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/gosudarstvennoe-i-munitsipalnoe-upravlenie/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "dir_07_03_04",
+        "title": "Градостроительство",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/gradostroitelstvo/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "dir_27_03_05",
+        "title": "Инноватика",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/innovatika/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "dir_02_03_03",
+        "title": "Математическое обеспечение и администрирование информационных систем",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/matematicheskoe-obespechenie-i-administrirovanie-informatsionnykh-sistem/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "dir_38_03_02",
+        "title": "Менеджмент",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/management/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "dir_44_03_05",
+        "title": "Педагогическое образование (с двумя профилями подготовки)",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/pedagogicheskoe-obrazovanie/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "dir_09_03_03",
+        "title": "Прикладная информатика",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/prikladnaya-informatika/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "dir_44_03_02",
+        "title": "Психолого-педагогическое образование",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/psihologo-pedagogicheskoe-obrazovanie/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "dir_41_03_02",
+        "title": "Регионоведение России",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/regionovedenie-rossii/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "dir_42_03_01",
+        "title": "Реклама и связи с общественностью",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/reklama-i-svyazi-s-obschestvennostyu/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "dir_44_03_03",
+        "title": "Специальное (дефектологическое) образование",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/spetsialnoe-defektologicheskoe-obrazovanie/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "dir_20_03_01",
+        "title": "Техносферная безопасность",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/tekhnosfernaya-bezopasnost/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "dir_43_03_02",
+        "title": "Туризм",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/turizm/",
+        "checked_on": "2026-12-09",
+        "status": "проверено",
+        "note": ""
+      },
+      {
+        "id": "dir_38_03_03",
+        "title": "Управление персоналом",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/upravlenie-personalom/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "dir_38_03_01",
+        "title": "Экономика",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/ekonomika/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "dir_40_03_01",
+        "title": "Юриспруденция",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/yurisprudentsiya/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "dir_38_05_02",
+        "title": "Таможенное дело",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/tamozhennoe-delo/",
+        "checked_on": "2026-12-09",
+        "status": "карточка перечислена в каталоге",
+        "note": ""
+      },
+      {
+        "id": "profile_38_03_05_1",
+        "title": "Цифровой дизайн и веб-разработка",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/biznes-informatika/tsifrovoy-dizayn-i-veb-razrabotka/",
+        "checked_on": "2026-12-09",
+        "status": "опубликованная карточка",
+        "note": ""
+      },
+      {
+        "id": "profile_38_03_05_2",
+        "title": "Бизнес-аналитик 1С",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/biznes-informatika/biznes-analitik-1s/",
+        "checked_on": "2026-12-09",
+        "status": "опубликованная карточка",
+        "note": ""
+      },
+      {
+        "id": "profile_38_03_05_3",
+        "title": "Игровая компьютерная индустрия",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/biznes-informatika/igrovaya-kompyuternaya-industriya/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка из карточки направления",
+        "note": ""
+      },
+      {
+        "id": "profile_09_03_03_1",
+        "title": "Кибербезопасность цифрового предприятия",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/prikladnaya-informatika/kiberbezopasnost-tsifrovogo-predpriyatiya/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка из карточки направления",
+        "note": ""
+      },
+      {
+        "id": "profile_09_03_03_2",
+        "title": "Корпоративные информационные системы",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/prikladnaya-informatika/korporativnye-informatsionnye-sistemy/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка из карточки направления",
+        "note": ""
+      },
+      {
+        "id": "profile_09_03_03_3",
+        "title": "Искусственный интеллект и анализ данных",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/prikladnaya-informatika/iskusstvennyj-intellekt-i-analiz-dannyh/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка из карточки направления",
+        "note": ""
+      },
+      {
+        "id": "profile_02_03_03_1",
+        "title": "DevOps-инженерия",
+        "url": "https://www.muiv.ru/abitur/bachelor/directions/matematicheskoe-obespechenie-i-administrirovanie-informatsionnykh-sistem/devops-inzheneriya/",
+        "checked_on": "2026-12-09",
+        "status": "ссылка из карточки направления",
+        "note": ""
+      }
+    ],
+    "directions": [
+      {
+        "code": "38.03.05",
+        "title": "Бизнес-информатика",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_38_03_05",
+        "catalog_source_id": "catalog",
+        "code_evidence": "карточка МУИВ"
+      },
+      {
+        "code": "38.03.04",
+        "title": "Государственное и муниципальное управление",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_38_03_04",
+        "catalog_source_id": "catalog",
+        "code_evidence": "карточка МУИВ"
+      },
+      {
+        "code": "07.03.04",
+        "title": "Градостроительство",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_07_03_04",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      },
+      {
+        "code": "27.03.05",
+        "title": "Инноватика",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_27_03_05",
+        "catalog_source_id": "catalog",
+        "code_evidence": "карточка МУИВ"
+      },
+      {
+        "code": "02.03.03",
+        "title": "Математическое обеспечение и администрирование информационных систем",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_02_03_03",
+        "catalog_source_id": "catalog",
+        "code_evidence": "карточка МУИВ"
+      },
+      {
+        "code": "38.03.02",
+        "title": "Менеджмент",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_38_03_02",
+        "catalog_source_id": "catalog",
+        "code_evidence": "карточка МУИВ"
+      },
+      {
+        "code": "44.03.05",
+        "title": "Педагогическое образование (с двумя профилями подготовки)",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_44_03_05",
+        "catalog_source_id": "catalog",
+        "code_evidence": "карточка МУИВ"
+      },
+      {
+        "code": "09.03.03",
+        "title": "Прикладная информатика",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_09_03_03",
+        "catalog_source_id": "catalog",
+        "code_evidence": "карточка МУИВ"
+      },
+      {
+        "code": "44.03.02",
+        "title": "Психолого-педагогическое образование",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_44_03_02",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      },
+      {
+        "code": "41.03.02",
+        "title": "Регионоведение России",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_41_03_02",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      },
+      {
+        "code": "42.03.01",
+        "title": "Реклама и связи с общественностью",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_42_03_01",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      },
+      {
+        "code": "44.03.03",
+        "title": "Специальное (дефектологическое) образование",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_44_03_03",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      },
+      {
+        "code": "20.03.01",
+        "title": "Техносферная безопасность",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_20_03_01",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      },
+      {
+        "code": "43.03.02",
+        "title": "Туризм",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_43_03_02",
+        "catalog_source_id": "catalog",
+        "code_evidence": "карточка МУИВ"
+      },
+      {
+        "code": "38.03.03",
+        "title": "Управление персоналом",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_38_03_03",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      },
+      {
+        "code": "38.03.01",
+        "title": "Экономика",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_38_03_01",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      },
+      {
+        "code": "40.03.01",
+        "title": "Юриспруденция",
+        "level": "Бакалавриат",
+        "campus": "Москва",
+        "source_id": "dir_40_03_01",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      },
+      {
+        "code": "38.05.02",
+        "title": "Таможенное дело",
+        "level": "Специалитет",
+        "campus": "Москва",
+        "source_id": "dir_38_05_02",
+        "catalog_source_id": "catalog",
+        "code_evidence": "нормализованный код направления"
+      }
+    ],
+    "profiles": [
+      {
+        "id": "profile_38_03_05_1",
+        "direction_code": "38.03.05",
+        "title": "Цифровой дизайн и веб-разработка",
+        "forms": "Очная|Очно-заочная|Очно-заочная (ДОТ)",
+        "source_id": "dir_38_03_05",
+        "details_source_id": "profile_38_03_05_1",
+        "forms_source_id": "profile_38_03_05_1"
+      },
+      {
+        "id": "profile_38_03_05_2",
+        "direction_code": "38.03.05",
+        "title": "Бизнес-аналитик 1С",
+        "forms": "Очная|Очно-заочная|Очно-заочная (ДОТ)",
+        "source_id": "dir_38_03_05",
+        "details_source_id": "profile_38_03_05_2",
+        "forms_source_id": "profile_38_03_05_2"
+      },
+      {
+        "id": "profile_38_03_05_3",
+        "direction_code": "38.03.05",
+        "title": "Игровая компьютерная индустрия",
+        "forms": "",
+        "source_id": "dir_38_03_05",
+        "details_source_id": "profile_38_03_05_3",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_09_03_03_1",
+        "direction_code": "09.03.03",
+        "title": "Кибербезопасность цифрового предприятия",
+        "forms": "",
+        "source_id": "dir_09_03_03",
+        "details_source_id": "profile_09_03_03_1",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_09_03_03_2",
+        "direction_code": "09.03.03",
+        "title": "Корпоративные информационные системы",
+        "forms": "",
+        "source_id": "dir_09_03_03",
+        "details_source_id": "profile_09_03_03_2",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_09_03_03_3",
+        "direction_code": "09.03.03",
+        "title": "Искусственный интеллект и анализ данных",
+        "forms": "",
+        "source_id": "dir_09_03_03",
+        "details_source_id": "profile_09_03_03_3",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_02_03_03_1",
+        "direction_code": "02.03.03",
+        "title": "DevOps-инженерия",
+        "forms": "",
+        "source_id": "dir_02_03_03",
+        "details_source_id": "profile_02_03_03_1",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_38_03_04_1",
+        "direction_code": "38.03.04",
+        "title": "Цифровое государство",
+        "forms": "",
+        "source_id": "dir_38_03_04",
+        "details_source_id": "",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_38_03_04_2",
+        "direction_code": "38.03.04",
+        "title": "Государственное и муниципальное управление",
+        "forms": "",
+        "source_id": "dir_38_03_04",
+        "details_source_id": "",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_27_03_05_1",
+        "direction_code": "27.03.05",
+        "title": "Управление инновационной деятельностью (Менеджер продуктов в области IT)",
+        "forms": "",
+        "source_id": "dir_27_03_05",
+        "details_source_id": "",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_38_03_02_1",
+        "direction_code": "38.03.02",
+        "title": "Цифровой менеджмент",
+        "forms": "",
+        "source_id": "dir_38_03_02",
+        "details_source_id": "",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_38_03_02_2",
+        "direction_code": "38.03.02",
+        "title": "Управление проектами",
+        "forms": "",
+        "source_id": "dir_38_03_02",
+        "details_source_id": "",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_38_03_02_3",
+        "direction_code": "38.03.02",
+        "title": "Маркетинг в отраслях и сферах деятельности",
+        "forms": "",
+        "source_id": "dir_38_03_02",
+        "details_source_id": "",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_38_03_02_4",
+        "direction_code": "38.03.02",
+        "title": "Логистика",
+        "forms": "",
+        "source_id": "dir_38_03_02",
+        "details_source_id": "",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_43_03_02_1",
+        "direction_code": "43.03.02",
+        "title": "Технология и организация туристских услуг",
+        "forms": "",
+        "source_id": "dir_43_03_02",
+        "details_source_id": "",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_44_03_05_1",
+        "direction_code": "44.03.05",
+        "title": "Математика. Компьютерные науки",
+        "forms": "",
+        "source_id": "dir_44_03_05",
+        "details_source_id": "",
+        "forms_source_id": ""
+      },
+      {
+        "id": "profile_44_03_05_2",
+        "direction_code": "44.03.05",
+        "title": "Русский язык. Английский язык",
+        "forms": "",
+        "source_id": "dir_44_03_05",
+        "details_source_id": "",
+        "forms_source_id": ""
+      }
+    ],
+    "contacts": [
+      {
+        "id": "university_name",
+        "label": "Название организации",
+        "value": "Частное образовательное учреждение высшего образования «Московский университет имени С.Ю. Витте»",
+        "note": "Полное наименование. Для титула используем формулировку темы.",
+        "source_id": "home"
+      },
+      {
+        "id": "university_address",
+        "label": "Адрес",
+        "value": "115432, Москва, 2-й Кожуховский проезд, д. 12, стр. 1",
+        "note": "Головной вуз.",
+        "source_id": "home"
+      },
+      {
+        "id": "university_email",
+        "label": "Общая почта",
+        "value": "info@muiv.ru",
+        "note": "",
+        "source_id": "home"
+      },
+      {
+        "id": "university_phone_1",
+        "label": "Общий телефон",
+        "value": "+7 (495) 033-03-63",
+        "note": "",
+        "source_id": "home"
+      },
+      {
+        "id": "university_phone_2",
+        "label": "Общий телефон",
+        "value": "+7 (495) 500-03-63",
+        "note": "",
+        "source_id": "home"
+      },
+      {
+        "id": "university_phone_3",
+        "label": "Общий телефон",
+        "value": "+7 (800) 550-03-63",
+        "note": "",
+        "source_id": "home"
+      },
+      {
+        "id": "admission_office",
+        "label": "Приемная комиссия",
+        "value": "115432, Москва, 2-й Кожуховский проезд, д. 12, стр. 1, каб. 101",
+        "note": "Бакалавриат и специалитет.",
+        "source_id": "commission"
+      },
+      {
+        "id": "admission_email",
+        "label": "Почта приемной комиссии",
+        "value": "pk@muiv.ru",
+        "note": "",
+        "source_id": "commission"
+      },
+      {
+        "id": "admission_phone",
+        "label": "Телефон приемной комиссии",
+        "value": "+7 (495) 783-68-28",
+        "note": "",
+        "source_id": "commission"
+      },
+      {
+        "id": "admission_schedule",
+        "label": "График приемной комиссии",
+        "value": "Пн–чт 09:30–18:15, пт 09:30–17:00. Сб и вс — выходные.",
+        "note": "01.09.2026–19.06.2027, московское время.",
+        "source_id": "commission"
+      },
+      {
+        "id": "personal_appointment",
+        "label": "Запись на личный прием",
+        "value": "info@muiv.ru",
+        "note": "Предварительная запись на прием ответственного секретаря.",
+        "source_id": "commission"
+      }
+    ],
+    "admission_documents": [
+      {
+        "id": "passport",
+        "label": "Паспорт",
+        "value": "Документ, удостоверяющий личность",
+        "note": "Основной перечень.",
+        "source_id": "commission"
+      },
+      {
+        "id": "education_document",
+        "label": "Документ о предыдущем образовании",
+        "value": "Документ с приложением",
+        "note": "По памятке для подачи достаточно копии. Условия зачисления сверяются с правилами приема.",
+        "source_id": "commission"
+      },
+      {
+        "id": "photos",
+        "label": "Фотографии",
+        "value": "Две матовые фотографии 3 × 4",
+        "note": "Указаны в публичной памятке приемной комиссии.",
+        "source_id": "commission"
+      },
+      {
+        "id": "ege",
+        "label": "Результаты ЕГЭ",
+        "value": "При необходимости",
+        "note": "Зависит от основания приема.",
+        "source_id": "commission"
+      },
+      {
+        "id": "name_change",
+        "label": "Подтверждение смены ФИО",
+        "value": "При необходимости",
+        "note": "",
+        "source_id": "commission"
+      },
+      {
+        "id": "military",
+        "label": "Приписное свидетельство",
+        "value": "При необходимости",
+        "note": "",
+        "source_id": "commission"
+      },
+      {
+        "id": "snils",
+        "label": "Документ о регистрации в системе индивидуального учета",
+        "value": "При наличии",
+        "note": "Указан в памятке МУИВ. Сервис консультаций номера не собирает.",
+        "source_id": "commission"
+      }
+    ],
+    "submission_channels": [
+      {
+        "id": "in_person",
+        "label": "Личная подача",
+        "value": "В университете лично либо через доверенное лицо",
+        "note": "Уточнить правила подтверждения полномочий по официальным правилам.",
+        "source_id": "commission"
+      },
+      {
+        "id": "gosuslugi",
+        "label": "Подача через Госуслуги",
+        "value": "Через ЕПГУ",
+        "note": "Официальный канал подачи заявления.",
+        "source_id": "commission"
+      },
+      {
+        "id": "postal",
+        "label": "Почтовая отправка",
+        "value": "Через оператора почтовой связи",
+        "note": "Официальный канал подачи заявления.",
+        "source_id": "commission"
+      }
+    ],
+    "admission_steps": [
+      {
+        "id": "step_1",
+        "label": "Выбрать программу",
+        "value": "Сопоставить направления подготовки и вступительные испытания.",
+        "note": "",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "step_2",
+        "label": "Проверить особые условия",
+        "value": "При необходимости уточнить особые права, индивидуальные достижения и целевое обучение.",
+        "note": "",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "step_3",
+        "label": "Подать документы",
+        "value": "Выбрать доступный официальный способ подачи.",
+        "note": "",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "step_4",
+        "label": "Проверить календарь",
+        "value": "Сверить даты для своей категории и условий обучения.",
+        "note": "",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "step_5",
+        "label": "Проверить списки",
+        "value": "Проверить отражение подачи по выбранным направлениям.",
+        "note": "",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "step_6",
+        "label": "Ознакомиться с зачислением",
+        "value": "Следить за публикацией приказов и сроком необходимых действий.",
+        "note": "",
+        "source_id": "roadmap"
+      }
+    ],
+    "calendar": [
+      {
+        "id": "budget_quota",
+        "event": "Согласие на зачисление по квотам",
+        "date": "2026-08-01",
+        "time": "12:00",
+        "detail": "не позднее",
+        "timezone": "Europe/Moscow",
+        "academic_year": "2026/2027",
+        "status": "архивный срок из памятки",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "budget_main",
+        "event": "Согласие на зачисление по основному конкурсу",
+        "date": "2026-08-03",
+        "time": "12:00",
+        "detail": "не позднее",
+        "timezone": "Europe/Moscow",
+        "academic_year": "2026/2027",
+        "status": "архивный срок из памятки",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "budget_quota_orders",
+        "event": "Приказы о зачислении по квотам",
+        "date": "2026-08-02",
+        "time": "",
+        "detail": "по 03.08.2026",
+        "timezone": "Europe/Moscow",
+        "academic_year": "2026/2027",
+        "status": "архивный срок из памятки",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "budget_main_orders",
+        "event": "Приказы о зачислении по основному конкурсу",
+        "date": "2026-08-06",
+        "time": "",
+        "detail": "по 07.08.2026",
+        "timezone": "Europe/Moscow",
+        "academic_year": "2026/2027",
+        "status": "архивный срок из памятки",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "paid_application",
+        "event": "Подписание заявления на платное обучение",
+        "date": "2026-08-19",
+        "time": "",
+        "detail": "до указанной даты по формулировке памятки",
+        "timezone": "Europe/Moscow",
+        "academic_year": "2026/2027",
+        "status": "архивный срок из памятки",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "paid_payment",
+        "event": "Предоставление квитанции в приемную комиссию",
+        "date": "2026-08-28",
+        "time": "18:00",
+        "detail": "до указанного времени по памятке",
+        "timezone": "Europe/Moscow",
+        "academic_year": "2026/2027",
+        "status": "архивный срок из памятки",
+        "source_id": "roadmap"
+      }
+    ],
+    "tuition": [
+      {
+        "id": "tariff_001",
+        "direction_code": "07.03.04",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 110000,
+        "price_two_semesters_rub": 220000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_002",
+        "direction_code": "27.03.05",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 110000,
+        "price_two_semesters_rub": 220000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_003",
+        "direction_code": "20.03.01",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 110000,
+        "price_two_semesters_rub": 220000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_004",
+        "direction_code": "38.03.05",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 166000,
+        "price_two_semesters_rub": 332000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_005",
+        "direction_code": "09.03.03",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 166000,
+        "price_two_semesters_rub": 332000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_006",
+        "direction_code": "38.03.01",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 166000,
+        "price_two_semesters_rub": 332000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_007",
+        "direction_code": "38.03.02",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 166000,
+        "price_two_semesters_rub": 332000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_008",
+        "direction_code": "40.03.01",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 166000,
+        "price_two_semesters_rub": 332000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_009",
+        "direction_code": "42.03.01",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 166000,
+        "price_two_semesters_rub": 332000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_010",
+        "direction_code": "43.03.02",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 150000,
+        "price_two_semesters_rub": 300000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_011",
+        "direction_code": "38.03.04",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 130000,
+        "price_two_semesters_rub": 260000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_012",
+        "direction_code": "44.03.02",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 130000,
+        "price_two_semesters_rub": 260000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_013",
+        "direction_code": "38.03.03",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 166000,
+        "price_two_semesters_rub": 332000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_014",
+        "direction_code": "44.03.03",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 110000,
+        "price_two_semesters_rub": 220000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_015",
+        "direction_code": "44.03.05",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 60,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 110000,
+        "price_two_semesters_rub": 220000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_016",
+        "direction_code": "41.03.02",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 110000,
+        "price_two_semesters_rub": 220000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_017",
+        "direction_code": "02.03.03",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 110000,
+        "price_two_semesters_rub": 220000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_018",
+        "direction_code": "38.05.02",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 60,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 110000,
+        "price_two_semesters_rub": 220000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_019",
+        "direction_code": "38.03.05",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее профессиональное образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 166000,
+        "price_two_semesters_rub": 332000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_020",
+        "direction_code": "38.03.05",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очно-заочная",
+        "method": "Выходного дня",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 54,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 100000,
+        "price_two_semesters_rub": 200000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_021",
+        "direction_code": "38.03.05",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очно-заочная",
+        "method": "Выходного дня",
+        "prior_education": "Среднее профессиональное образование",
+        "duration_months": 54,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 100000,
+        "price_two_semesters_rub": 200000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_022",
+        "direction_code": "38.03.05",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очно-заочная",
+        "method": "Дистанционная",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 54,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 50000,
+        "price_two_semesters_rub": 100000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_023",
+        "direction_code": "38.03.05",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очно-заочная",
+        "method": "Дистанционная",
+        "prior_education": "Среднее профессиональное образование",
+        "duration_months": 54,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 50000,
+        "price_two_semesters_rub": 100000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_024",
+        "direction_code": "09.03.03",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очная",
+        "method": "Классическая",
+        "prior_education": "Среднее профессиональное образование",
+        "duration_months": 48,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 166000,
+        "price_two_semesters_rub": 332000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_025",
+        "direction_code": "09.03.03",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очно-заочная",
+        "method": "Выходного дня",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 54,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 100000,
+        "price_two_semesters_rub": 200000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_026",
+        "direction_code": "09.03.03",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очно-заочная",
+        "method": "Выходного дня",
+        "prior_education": "Среднее профессиональное образование",
+        "duration_months": 54,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 100000,
+        "price_two_semesters_rub": 200000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_027",
+        "direction_code": "09.03.03",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очно-заочная",
+        "method": "Дистанционная",
+        "prior_education": "Среднее общее образование",
+        "duration_months": 54,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 50000,
+        "price_two_semesters_rub": 100000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      },
+      {
+        "id": "tariff_028",
+        "direction_code": "09.03.03",
+        "academic_year": "2026/2027",
+        "campus": "Москва",
+        "course": 1,
+        "form": "Очно-заочная",
+        "method": "Дистанционная",
+        "prior_education": "Среднее профессиональное образование",
+        "duration_months": 54,
+        "semesters": "1, 2",
+        "price_per_semester_rub": 50000,
+        "price_two_semesters_rub": 100000,
+        "source_id": "order_89_annex_1",
+        "source_locator": "Приложение № 1, с. 1",
+        "note": "Сумма за два семестра рассчитана из указанной в приказе семестровой ставки."
+      }
+    ],
+    "faq": [
+      {
+        "id": "how_apply",
+        "question": "Как подать документы?",
+        "answer": "МУИВ указывает личную подачу, Госуслуги и отправку почтой. Условия для конкретной ситуации уточняются в правилах приема.",
+        "source_id": "commission"
+      },
+      {
+        "id": "documents",
+        "question": "Где проверить перечень документов?",
+        "answer": "Начните с памятки приемной комиссии. Состав комплекта зависит от предыдущего образования и условий приема.",
+        "source_id": "commission"
+      },
+      {
+        "id": "limit",
+        "question": "На сколько направлений можно подать заявление?",
+        "answer": "Памятка МУИВ на 2026/2027 год указывает максимум пять направлений или специальностей в университете.",
+        "source_id": "roadmap"
+      },
+      {
+        "id": "prices",
+        "question": "На какой период указана стоимость?",
+        "answer": "В приложении к приказу № 89 указаны ставки первого курса московского МУИВ на 2026/2027 год. Тариф зависит от формы, технологии и предыдущего образования.",
+        "source_id": "order_89_annex_1"
+      },
+      {
+        "id": "contacts",
+        "question": "Как связаться с приемной комиссией?",
+        "answer": "Телефон +7 (495) 783-68-28, электронная почта pk@muiv.ru.",
+        "source_id": "commission"
+      },
+      {
+        "id": "appointment",
+        "question": "Как записаться на личный прием?",
+        "answer": "Официальная страница МУИВ указывает предварительную запись по адресу info@muiv.ru.",
+        "source_id": "commission"
+      },
+      {
+        "id": "exam",
+        "question": "Где найти вступительные испытания?",
+        "answer": "Откройте официальный перечень и выберите нужное основание приема. Минимальный балл публикуется в отдельном разделе.",
+        "source_id": "exam_list"
+      },
+      {
+        "id": "next_year",
+        "question": "Подходят ли прошлогодние сроки для новой кампании?",
+        "answer": "Сроки привязаны к году приема. Для новой кампании проверьте опубликованные правила университета.",
+        "source_id": "rules"
+      }
+    ]
+  }
+}

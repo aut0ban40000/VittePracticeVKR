@@ -1,0 +1,15 @@
+{
+  "is_synthetic": true,
+  "scenarios": [
+    {"id":"D01","role":"applicant","topic":"Документы","direction_code":"38.03.05","question":"Можно ли подать копию документа о предыдущем образовании?","faq_id":"documents","expected":"Обращение создается, ответ доступен владельцу после публикации консультантом."},
+    {"id":"D02","role":"applicant","topic":"Стоимость","direction_code":"38.03.05","question":"Сколько стоит один очный семестр первого курса в 2026/2027 году?","faq_id":"prices","expected":"В ответе можно выбрать запись для очной классической формы на базе среднего общего образования. Отображается 166000 рублей за семестр со ссылкой на приложение."},
+    {"id":"D03","role":"applicant","topic":"Каналы подачи","direction_code":"09.03.03","question":"Могу ли я отправить документы через Госуслуги?","faq_id":"how_apply","expected":"Доступна памятка со ссылкой на официальный перечень способов подачи."},
+    {"id":"D04","role":"applicant","topic":"Сроки","direction_code":"38.03.05","question":"Какие сроки поступления на 2027/2028 учебный год?","faq_id":"next_year","expected":"Архивные даты 2026/2027 не выдаются за сроки новой кампании."},
+    {"id":"D05","role":"applicant","topic":"Испытания","direction_code":"38.03.05","question":"Приведите официальный перечень экзаменов по моему профилю.","faq_id":"exam","expected":"При отсутствии проверенной таблицы отображается ссылка на официальный источник."},
+    {"id":"D06","role":"applicant","topic":"Контакты","direction_code":null,"question":"Как записаться на личный прием?","faq_id":"appointment","expected":"Справочная статья доступна без выбора программы."},
+    {"id":"D07","role":"applicant","topic":"Проверка формы","direction_code":null,"question":"   ","faq_id":null,"expected":"Сервер отклоняет обращение с пустым текстом."},
+    {"id":"D08","role":"applicant","topic":"Разграничение прав","direction_code":null,"question":null,"faq_id":null,"expected":"Второй абитуриент не может открыть чужое обращение или его DOCX."},
+    {"id":"D09","role":"consultant","topic":"Отчет","direction_code":null,"question":null,"faq_id":null,"expected":"Консультант может выгрузить отчет XLSX по доступным обращениям."},
+    {"id":"D10","role":"admin","topic":"Обновление источника","direction_code":"38.03.05","question":null,"faq_id":null,"expected":"Обновление справочной записи отражается в журнале изменений."}
+  ]
+}
