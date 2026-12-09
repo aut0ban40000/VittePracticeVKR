@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <h1>Обратная связь</h1>
+    <p class="lead">Сообщите, если в справочнике трудно найти информацию или вы заметили ошибку.</p>
+  </div>
+  <div class="reading-layout">
+    <form method="post" class="editor-form">
+      {% csrf_token %}
+      {% include "parts/form.html" %}
+      <button class="button" type="submit">Отправить отзыв</button>
+    </form>
+    <aside class="reading-rail">
+      <section class="rail-section">
+        <h2>Вопрос о поступлении</h2>
+        <p>Ответ консультанта появится в личном кабинете.</p>
+        <a href="{% url 'new-ticket' %}">Задать вопрос консультанту</a>
+      </section>
+    </aside>
+  </div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <h1>Сроки</h1>
+    <p class="lead">Выберите кампанию, чтобы открыть сверенные даты из памятки МУИВ.</p>
+  </div>
+  <form class="filters filters-compact" method="get">
+    {% include "parts/field.html" with field=form.campaign only %}
+    <div class="filter-actions"><button class="button" type="submit">Показать сроки</button></div>
+  </form>
+  {% if campaign %}
+    <section class="section-block">
+      <h2>Кампания {{ campaign.label }}</h2>
+      {% if campaign.archived %}
+        <p class="note">Архив. Эти даты относятся к завершенной кампании.</p>
+      {% endif %}
+      <ul class="calendar-list">
+        {% for event in events %}
+          <li>
+            <time datetime="{{ event.date|date:'Y-m-d' }}">{{ event.date|date:"d.m.Y" }}{% if event.time %} · {{ event.time|time:"H:i" }} мск{% endif %}</time>
+            <div>
+              <strong>{{ event.event }}</strong>
+              <small>{{ event.detail }} · <a href="{{ event.source.url }}">Памятка МУИВ</a></small>
+            </div>
+          </li>
+        {% empty %}
+          <li>Для этого года в справочнике пока нет подтвержденных дат.</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% else %}
+    <p class="note">Для программы и формы обучения сверяйте даты с правилами приема. Общий календарь не заменяет сроки по конкретным условиям конкурса.</p>
+  {% endif %}
+  {% include "parts/references.html" %}
+{% endblock %}

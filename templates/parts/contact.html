@@ -1,0 +1,13 @@
+<div>
+  <dt>{{ item.title }}</dt>
+  <dd>
+    {% if "@" in item.value %}
+      <a href="mailto:{{ item.value }}">{{ item.value }}</a>
+    {% elif item.value|slice:":2" == "+7" %}
+      <a href="tel:{{ item.value|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ item.value }}</a>
+    {% else %}
+      {{ item.value }}
+    {% endif %}
+    {% if item.note %}<small>{{ item.note }}</small>{% endif %}
+  </dd>
+</div>

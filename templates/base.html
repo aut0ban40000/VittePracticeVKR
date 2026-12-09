@@ -1,0 +1,96 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172943">
+  <title>{{ title }} · Справочник МУИВ</title>
+  <link rel="icon" href="{% static 'mark.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+</head>
+<body class="{% if workspace %}workspace{% else %}public{% endif %}">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead">
+    <div class="mast-inner wrap">
+      <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark" aria-hidden="true">М</span>
+        <span>
+          <strong>Справочник МУИВ</strong>
+          <small>{% if workspace == "consultant" %}Кабинет консультанта{% elif workspace == "administrator" %}Управление справочником{% else %}Бакалавриат и специалитет · Москва{% endif %}</small>
+        </span>
+      </a>
+      <div class="account">
+        {% if user.is_authenticated %}
+          <a href="{% url 'cabinet-entry' %}">Мой кабинет</a>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="link-button">Выйти</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Войти</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  {% if not workspace %}
+    <div class="public-nav">
+      <div class="wrap">
+        <button type="button" class="mobile-menu" data-menu-toggle aria-controls="public-links" aria-expanded="false">
+          Разделы справочника <span aria-hidden="true">⌄</span>
+        </button>
+        <nav class="page-nav" id="public-links" aria-label="Основное меню">
+          {% for route, label in public_links %}
+            <a href="{% url route %}" {% if route == current_route or route == "programs" and current_route == "program" %}aria-current="page"{% endif %}>{{ label }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </div>
+  {% endif %}
+  <div class="wrap {% if workspace %}workspace-layout{% endif %}">
+    {% if workspace %}
+      <aside class="workspace-sidebar">
+        <nav aria-label="Разделы кабинета">
+          {% for route, label in work_links %}
+            <a href="{% url route %}" {% if route == current_route %}aria-current="page"{% endif %}>{{ label }}</a>
+          {% endfor %}
+        </nav>
+        <a class="sidebar-public" href="{% url 'programs' %}">Открыть справочник</a>
+      </aside>
+    {% endif %}
+    <main id="main" class="main-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Путь к странице">
+        <ol>
+          {% if current_route != "home" %}
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            {% for route, label in trail %}
+              {% if route != current_route %}
+                <li><a href="{% url route %}">{{ label }}</a></li>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          <li aria-current="page">{{ title }}</li>
+        </ol>
+      </nav>
+      {% for message in messages %}
+        <div class="flash {{ message.tags }}"{% if "error" in message.tags %} role="alert"{% else %} role="status"{% endif %}>{{ message }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Приемный справочник МУИВ</strong>
+        <p>Учебный проект по открытым материалам университета.</p>
+        {% if app_author %}<p>Автор проекта: {{ app_author }}</p>{% endif %}
+      </div>
+      <div class="footer-links">
+        <a href="{% url 'contacts' %}">Контакты приемной комиссии</a>
+        <a href="{% url 'feedback' %}">Связаться с командой проекта</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

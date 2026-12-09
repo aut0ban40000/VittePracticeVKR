@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <h1>Программы</h1>
+    <p class="lead">Бакалавриат и специалитет московской площадки.</p>
+  </div>
+  <form method="get" class="filters">
+    {% include "parts/field.html" with field=form.q only %}
+    {% include "parts/field.html" with field=form.level only %}
+    <div class="filter-actions">
+      <button class="button" type="submit">Найти</button>
+      {% if request.GET %}<a href="{% url 'programs' %}">Сбросить</a>{% endif %}
+    </div>
+  </form>
+  <p class="count">Направлений в списке: {{ entries|length }}</p>
+  <ul class="direction-list catalog-list">
+    {% for item in entries %}
+      <li>
+        <span class="direction-code">{{ item.code }}</span>
+        <div>
+          <a class="direction-title" href="{% url 'program' item.code %}">{{ item.title }}</a>
+          {% if item.profiles.all %}
+            <span class="subline">Профилей в справочнике: {{ item.profiles.all|length }}</span>
+          {% endif %}
+        </div>
+        <span class="direction-level">{{ item.level }}</span>
+      </li>
+    {% empty %}
+      <li class="empty">Ничего не найдено. Проверьте код или попробуйте часть названия.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

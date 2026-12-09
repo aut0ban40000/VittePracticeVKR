@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <h1>Как поступить</h1>
+    <p class="lead">Проверьте условия для своей программы, затем выберите способ подачи документов.</p>
+  </div>
+  <div class="reading-layout">
+    <div class="reading-main">
+      <section class="section-block first-section">
+        <h2>Этапы поступления по памятке МУИВ</h2>
+        <ol class="steps-list">
+          {% for item in steps %}
+            <li>
+              <strong>{{ item.title }}</strong>
+              <p>{{ item.value }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+      </section>
+      <section class="section-block">
+        <h2>Способы подачи</h2>
+        <ul class="plain-rows">
+          {% for item in channels %}
+            <li><strong>{{ item.title }}</strong><small>{{ item.value }}</small></li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+    <aside class="reading-rail">
+      {% include "parts/references.html" %}
+    </aside>
+  </div>
+{% endblock %}

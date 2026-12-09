@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="welcome">
+    <div class="welcome-copy">
+      <p class="eyebrow">Поступление в московский МУИВ</p>
+      <h1>С чего начать поступление</h1>
+      <p class="lead">Найдите направление, проверьте документы и уточните условия у консультанта.</p>
+      <div class="actions">
+        <a class="button" href="{% url 'programs' %}">Найти программу</a>
+        <a class="text-action" href="{% url 'new-ticket' %}">Задать вопрос консультанту</a>
+      </div>
+    </div>
+    <aside class="welcome-side">
+      <h2>Если вы уже выбрали программу</h2>
+      <ol class="route-list">
+        <li><a href="{% url 'documents' %}">Проверьте документы</a></li>
+        <li><a href="{% url 'exams' %}">Найдите вступительные испытания</a></li>
+        <li><a href="{% url 'calendar' %}">Сверьте сроки по году приема</a></li>
+      </ol>
+    </aside>
+  </section>
+  <section class="section-block">
+    <div class="section-heading">
+      <h2>Программы обучения</h2>
+      <a href="{% url 'programs' %}">Весь каталог</a>
+    </div>
+    <ul class="direction-list">
+      {% for item in featured %}
+        <li>
+          <span class="direction-code">{{ item.code }}</span>
+          <a href="{% url 'program' item.code %}">{{ item.title }}</a>
+          <span class="direction-level">{{ item.level }}</span>
+        </li>
+      {% empty %}
+        <li>Каталог появится после загрузки справочника.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="help-strip">
+    <h2>Как получить консультацию</h2>
+    <p>Создайте учетную запись, выберите тему и отправьте вопрос. Ответ появится в кабинете. Его можно скачать в Word.</p>
+    <a href="{% url 'cabinet-entry' %}">Открыть личный кабинет</a>
+  </section>
+{% endblock %}

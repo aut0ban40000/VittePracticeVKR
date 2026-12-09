@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head error-page">
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+    <a class="button" href="{% url 'home' %}">Вернуться на главную</a>
+  </div>
+{% endblock %}

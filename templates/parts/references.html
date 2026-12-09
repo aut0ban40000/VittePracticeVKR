@@ -1,0 +1,17 @@
+{% if references %}
+  <section class="reference-box">
+    <h2>Официальные источники</h2>
+    <ul class="reference-list">
+      {% for source in references %}
+        <li>
+          <a href="{{ source.url }}">{{ source.title }}</a>
+          {% if source.confirmed %}
+            <small>Проверено {{ source.checked_on|date:"d.m.Y" }}</small>
+          {% else %}
+            <small>Откроется раздел сайта МУИВ</small>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

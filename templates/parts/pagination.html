@@ -1,0 +1,11 @@
+{% if result_page.has_other_pages %}
+  <nav class="pagination" aria-label="Страницы списка">
+    {% if result_page.has_previous %}
+      <a href="{% querystring page=result_page.previous_page_number %}">Назад</a>
+    {% endif %}
+    <span>Страница {{ result_page.number }} из {{ result_page.paginator.num_pages }}</span>
+    {% if result_page.has_next %}
+      <a href="{% querystring page=result_page.next_page_number %}">Вперед</a>
+    {% endif %}
+  </nav>
+{% endif %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head"><h1>Контакты</h1><p class="lead">Приемная комиссия и общие контакты головного вуза.</p></div>
+  <div class="reading-layout">
+    <div class="reading-main">
+      <section class="section-block first-section">
+        <h2>Приемная комиссия</h2>
+        <dl class="facts">{% for item in commission %}{% include "parts/contact.html" with item=item only %}{% endfor %}</dl>
+      </section>
+      <section class="section-block">
+        <h2>Университет</h2>
+        <dl class="facts">{% for item in university %}{% include "parts/contact.html" with item=item only %}{% endfor %}</dl>
+      </section>
+    </div>
+    <aside class="reading-rail">
+      {% include "parts/references.html" %}
+    </aside>
+  </div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load l10n %}
+{% block content %}
+  <div class="page-head">
+    <h1>Стоимость обучения</h1>
+    <p class="lead">Выберите направление, учебный год и форму. Суммы в таблице указаны за один семестр.</p>
+  </div>
+  <form method="get" class="filters">
+    {% include "parts/form.html" %}
+    <div class="filter-actions"><button class="button" type="submit">Показать стоимость</button></div>
+  </form>
+  {% if campaign %}
+    <section class="section-block">
+      <h2>Первый курс · {{ campaign.label }}</h2>
+      {% if campaign.archived %}<p class="note">Архивный тариф. Для нового приема проверьте приказ на нужный учебный год.</p>{% endif %}
+      {% if entries %}
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Стоимость обучения за один семестр">
+          <table>
+            <thead>
+              <tr><th scope="col">Технология</th><th scope="col">База образования</th><th scope="col">Форма</th><th scope="col" class="numeric">За семестр</th><th scope="col">Источник</th></tr>
+            </thead>
+            <tbody>
+              {% for item in entries %}
+                <tr>
+                  <td>{{ item.method }}</td>
+                  <td>{{ item.prior_education }}</td>
+                  <td>{{ item.form }}</td>
+                  <td class="numeric">{{ item.price_per_semester|localize }} ₽</td>
+                  <td><a href="{{ item.source.url }}">Приложение к приказу</a><small>{{ item.source_locator }}</small></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Приведена ставка по направлению для указанной формы и базы образования.</p>
+      {% else %}
+        <p class="empty">Для этих условий подтвержденная ставка в справочнике отсутствует. Уточните стоимость у приемной комиссии.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+  {% include "parts/references.html" %}
+{% endblock %}

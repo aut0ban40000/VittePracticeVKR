@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head program-head">
+    <p class="eyebrow">{{ direction.code }} · {{ direction.level }} · {{ direction.campus }}</p>
+    <h1>{{ title }}</h1>
+    {% if selected %}<p class="lead">Направление «{{ direction.title }}»</p>{% endif %}
+  </div>
+  <div class="reading-layout">
+    <div class="reading-main">
+      <section id="program-documents" class="section-block first-section">
+        <h2>Документы для поступления</h2>
+        {% include "parts/documents.html" %}
+        {% if docs_source %}
+          <p class="source-note"><a href="{{ docs_source.url }}">Перечень приемной комиссии МУИВ</a> · проверено {{ docs_source.checked_on|date:"d.m.Y" }}</p>
+        {% endif %}
+      </section>
+      {% if profiles %}
+        <section id="program-profiles" class="section-block">
+          <h2>Профили направления</h2>
+          <ul class="plain-rows">
+            {% for profile in profiles %}
+              <li>
+                <a href="{% url 'program' direction.code %}?profile={{ profile.key|urlencode }}"{% if selected.pk == profile.pk %} aria-current="page"{% endif %}>{{ profile.title }}</a>
+                {% if profile.forms and profile.forms_source.official %}
+                  <small>{{ profile.study_forms|join:", " }}</small>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+      <section id="program-conditions" class="section-block">
+        <h2>Условия приема</h2>
+        <ul class="plain-rows">
+          <li><a href="{% url 'exams' %}">Вступительные испытания и минимальные баллы</a></li>
+          <li><a href="{% url 'calendar' %}">Календарь приема</a></li>
+          <li><a href="{% url 'tuition' %}?direction={{ direction.pk }}">Стоимость по году и форме обучения</a></li>
+        </ul>
+        {% if selected.details_source and selected.details_source.official %}
+          <p><a href="{{ selected.details_source.url }}">Карточка профиля на сайте МУИВ</a></p>
+        {% elif direction.source.official %}
+          <p><a href="{{ direction.source.url }}">Карточка направления на сайте МУИВ</a></p>
+        {% endif %}
+      </section>
+    </div>
+    <aside class="reading-rail">
+      <nav class="rail-section" aria-label="На этой странице">
+        <h2>На этой странице</h2>
+        <a href="#program-documents">Документы для поступления</a>
+        {% if profiles %}<a href="#program-profiles">Профили направления</a>{% endif %}
+        <a href="#program-conditions">Условия приема</a>
+      </nav>
+      <section class="rail-section">
+        <h2>Уточнить условия</h2>
+        <p>Название направления подставится в форму вопроса.</p>
+        <a class="button" href="{% url 'new-ticket' %}?program={{ direction.code|urlencode }}">Задать вопрос консультанту</a>
+        <a href="{% url 'assistant' %}?program={{ direction.code|urlencode }}">Спросить помощника</a>
+      </section>
+    </aside>
+  </div>
+{% endblock %}

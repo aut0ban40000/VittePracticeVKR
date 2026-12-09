@@ -1,0 +1,13 @@
+{% if entries %}
+  <ul class="document-list">
+    {% for item in entries %}
+      <li>
+        <strong>{{ item.title }}</strong>
+        <span>{{ item.value }}</span>
+        {% if item.note %}<small>{{ item.note }}</small>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Откройте раздел приемной комиссии, чтобы проверить перечень документов.</p>
+{% endif %}

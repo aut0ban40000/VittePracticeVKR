@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <h1>Документы</h1>
+    <p class="lead">Перечень из памятки приемной комиссии для поступающих на бакалавриат и специалитет.</p>
+  </div>
+  <div class="reading-layout">
+    <div class="reading-main">
+      {% include "parts/documents.html" %}
+      <p class="note">При подаче заявления проверьте требования к оригиналам, копиям и дополнительным документам по правилам выбранной кампании.</p>
+    </div>
+    <aside class="reading-rail">
+      {% include "parts/references.html" %}
+    </aside>
+  </div>
+{% endblock %}

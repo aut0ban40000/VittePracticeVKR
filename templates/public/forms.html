@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <h1>Формы обучения</h1>
+    <p class="lead">Доступные формы зависят от профиля. Ниже приведены варианты, указанные в опубликованных карточках.</p>
+  </div>
+  <div class="article-width">
+    {% for direction in directions %}
+      <section class="section-block">
+        <h2><a href="{% url 'program' direction.code %}">{{ direction.title }}</a></h2>
+        <ul class="plain-rows">
+          {% for item in direction.profiles.all %}
+            {% if item.forms and item.forms_source.official %}
+              <li>
+                <strong>{{ item.title }}</strong>
+                <small>{{ item.study_forms|join:", " }}</small>
+                <a href="{{ item.forms_source.url }}">Официальная карточка профиля</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </section>
+    {% empty %}
+      <p>Уточните форму обучения в карточке направления на официальном сайте.</p>
+    {% endfor %}
+    {% include "parts/references.html" %}
+  </div>
+{% endblock %}
