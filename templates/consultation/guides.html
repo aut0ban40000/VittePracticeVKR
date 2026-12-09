@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head"><h1>Памятки</h1><p class="lead">Проверьте документы и этапы поступления перед подачей заявления.</p></div>
+  <section class="article-width">
+    <h2>Документы</h2>
+    {% include "parts/documents.html" %}
+    {% if source %}<p><a href="{{ source.url }}">{{ source.title }}</a></p>{% endif %}
+    <p><a href="{% url 'how-to-apply' %}">Открыть порядок поступления</a></p>
+  </section>
+{% endblock %}

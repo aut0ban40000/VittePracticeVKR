@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <h1>Шаблоны ответов</h1>
+    <p class="lead">Используйте подходящую формулировку и проверьте источник перед отправкой.</p>
+  </div>
+  {% for item in entries %}
+    <article class="section-block article-width">
+      <h2>{{ item.title }}</h2>
+      <p id="snippet-{{ item.pk }}">{{ item.body }}</p>
+      <div class="actions">
+        <button type="button" class="button button-outline copy-button" data-copy="snippet-{{ item.pk }}">Скопировать ответ</button>
+        <a href="{{ item.source.url }}">Источник</a>
+      </div>
+      <p class="fine copy-status" role="status"></p>
+    </article>
+  {% empty %}
+    <p>Шаблоны доступны после загрузки справочника.</p>
+  {% endfor %}
+{% endblock %}

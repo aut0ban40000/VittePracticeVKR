@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head split-heading">
+    <div>
+      <p class="eyebrow">Обращение № {{ ticket.number }}{% if ticket.demo %} · Учебное{% endif %}</p>
+      <h1>{{ ticket.subject }}</h1>
+      <p class="lead">{{ ticket.topic }}{% if ticket.direction %} · {{ ticket.direction.title }}{% endif %}</p>
+    </div>
+    {% include "parts/ticket_status.html" %}
+  </div>
+  <section class="section-block first-section">
+    <div class="section-heading">
+      <h2>Переписка</h2>
+      {% if has_reply %}<a class="button button-outline" href="{% url 'my-download' ticket.key %}">Скачать ответ в Word</a>{% endif %}
+    </div>
+    {% include "parts/thread.html" %}
+  </section>
+  {% if ticket.status != "closed" %}
+    <section class="section-block">
+      <h2>Дополнить обращение</h2>
+      <form method="post" class="editor-form">
+        {% csrf_token %}
+        {% include "parts/form.html" %}
+        <button class="button" type="submit">Отправить сообщение</button>
+      </form>
+    </section>
+  {% else %}
+    <p class="note">Обращение закрыто. Если вопрос еще актуален, <a href="{% url 'new-ticket' %}">создайте новое обращение</a>.</p>
+  {% endif %}
+{% endblock %}

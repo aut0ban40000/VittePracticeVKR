@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head split-heading">
+    <div>
+      <h1>Личный кабинет</h1>
+      <p class="lead">{% if user.first_name %}Здравствуйте, {{ user.first_name }}.{% else %}Здесь собраны ваши обращения и ответы.{% endif %}</p>
+    </div>
+    <a class="button" href="{% url 'new-ticket' %}">Задать вопрос</a>
+  </div>
+  <dl class="overview-counts">
+    <div><dt>Всего обращений</dt><dd>{{ total }}</dd></div>
+    <div><dt>Есть ответ</dt><dd>{{ answered }}</dd></div>
+  </dl>
+  <section class="section-block">
+    <div class="section-heading"><h2>Последние обращения</h2><a href="{% url 'my-tickets' %}">Все обращения</a></div>
+    {% include "parts/my_ticket_list.html" with entries=recent %}
+  </section>
+  <section class="help-strip">
+    <h2>Нужен быстрый ответ по справочнику?</h2>
+    <p>Помощник ищет сведения в открытых материалах МУИВ.</p>
+    <a href="{% url 'assistant' %}">Спросить помощника</a>
+  </section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head split-heading"><h1>Мои обращения</h1><a class="button" href="{% url 'new-ticket' %}">Задать вопрос</a></div>
+  {% include "parts/my_ticket_list.html" with entries=tickets %}
+  {% include "parts/pagination.html" with result_page=tickets %}
+{% endblock %}

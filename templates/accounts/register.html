@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head"><h1>Создать учетную запись</h1><p class="lead">Учетная запись нужна для вопросов консультанту и сохранения ответов.</p></div>
+  <form method="post" class="editor-form">
+    {% csrf_token %}
+    {% include "parts/form.html" %}
+    <div class="actions">
+      <button class="button" type="submit">Зарегистрироваться</button>
+      <a href="{% url 'login' %}">У меня уже есть учетная запись</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,14 @@
+<ul class="ticket-list">
+  {% for ticket in entries %}
+    <li>
+      <div>
+        <small>№ {{ ticket.number }} · {{ ticket.updated_at|date:"d.m.Y" }}{% if ticket.demo %} · Учебное{% endif %}</small>
+        <a href="{% url 'my-ticket' ticket.key %}">{{ ticket.subject }}</a>
+        <span>{{ ticket.topic }}{% if ticket.direction %} · {{ ticket.direction.title }}{% endif %}</span>
+      </div>
+      {% include "parts/ticket_status.html" %}
+    </li>
+  {% empty %}
+    <li class="empty">У вас пока нет обращений. <a href="{% url 'new-ticket' %}">Задайте первый вопрос</a>.</li>
+  {% endfor %}
+</ul>

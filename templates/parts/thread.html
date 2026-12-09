@@ -1,0 +1,14 @@
+<ol class="thread">
+  {% for post in posts %}
+    <li class="post {% if post.kind == 'reply' %}post-reply{% endif %}">
+      <div class="post-head">
+        <strong>{{ post.get_kind_display }}</strong>
+        <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"d.m.Y, H:i" }}</time>
+      </div>
+      <div class="prose-text">{{ post.body }}</div>
+      {% if post.source and post.source.official %}
+        <p class="source-note"><a href="{{ post.source.url }}">{{ post.source.title }}</a></p>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ol>

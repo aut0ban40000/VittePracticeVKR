@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head split-heading">
+    <div><h1>{{ title }}</h1><p class="lead">{% if scope == "queue" %}Возьмите новый вопрос в работу или продолжите начатую переписку.{% elif scope == "archive" %}Закрытые обращения и история ответов.{% else %}Обращения, назначенные вам.{% endif %}</p></div>
+    <a class="button button-outline" href="{% url 'staff-export' %}{% querystring scope=scope page=None %}">Скачать отчет XLSX</a>
+  </div>
+  <form method="get" class="filters">
+    {% include "parts/form.html" %}
+    <div class="filter-actions"><button type="submit" class="button">Найти</button></div>
+  </form>
+  <p class="count">Обращений: {{ tickets.paginator.count }}</p>
+  {% if tickets %}
+    <div class="table-scroll queue-table" tabindex="0" role="region" aria-label="Список обращений">
+      <table>
+        <thead><tr><th scope="col">Обращение</th><th scope="col">Статус</th><th scope="col">Консультант</th><th scope="col">Обновлено</th></tr></thead>
+        <tbody>
+          {% for ticket in tickets %}
+            <tr>
+              <td><small>№ {{ ticket.number }} · {{ ticket.topic }}{% if ticket.demo %} · Учебное{% endif %}</small><a class="ticket-subject" href="{% url 'staff-ticket' ticket.key %}">{{ ticket.subject }}</a></td>
+              <td>{% include "parts/ticket_status.html" %}</td>
+              <td>{% if ticket.assignee %}{{ ticket.assignee.first_name|default:ticket.assignee.username }}{% else %}Свободно{% endif %}</td>
+              <td><time datetime="{{ ticket.updated_at|date:'c' }}">{{ ticket.updated_at|date:"d.m.Y, H:i" }}</time></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "parts/pagination.html" with result_page=tickets %}
+  {% else %}
+    <p class="empty">Обращений по этим условиям нет.</p>
+  {% endif %}
+{% endblock %}

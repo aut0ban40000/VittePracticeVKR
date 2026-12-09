@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <h1>Помощник абитуриента</h1>
+    <p class="lead">Задайте вопрос о документах, способах подачи или контактах приемной комиссии.</p>
+  </div>
+  <form class="editor-form" method="post">
+    {% csrf_token %}
+    {% include "parts/form.html" %}
+    <button class="button" type="submit">Получить ответ</button>
+  </form>
+  {% if result %}
+    <section class="section-block article-width" aria-labelledby="assistant-result">
+      <h2 id="assistant-result">{% if result.status == "clarify" %}Нужно уточнение{% elif result.status == "handoff" %}Уточните у консультанта{% else %}Ответ по справочнику{% endif %}</h2>
+      <div class="prose-text">{{ result.answer }}</div>
+      {% include "parts/references.html" with references=result.sources %}
+    </section>
+  {% endif %}
+  <p class="help-link"><a href="{% url 'new-ticket' %}{% if direction %}?program={{ direction.code|urlencode }}{% endif %}">Задать вопрос консультанту</a></p>
+{% endblock %}

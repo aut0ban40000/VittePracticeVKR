@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head"><h1>Профиль</h1><p class="lead">Укажите имя, которое будет видно в переписке.</p></div>
+  <dl class="facts compact-facts">
+    <div><dt>Имя для входа</dt><dd>{{ user.username }}</dd></div>
+    <div><dt>Роль</dt><dd>{{ user.membership.get_role_display }}</dd></div>
+  </dl>
+  <form method="post" class="editor-form">
+    {% csrf_token %}
+    {% include "parts/form.html" %}
+    <button class="button" type="submit">Сохранить имя</button>
+  </form>
+{% endblock %}

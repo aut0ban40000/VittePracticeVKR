@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head">
+    <h1>Задать вопрос консультанту</h1>
+    <p class="lead">Укажите тему и кратко опишите, что нужно уточнить. Ответ появится в кабинете.</p>
+  </div>
+  <form method="post" class="editor-form">
+    {% csrf_token %}
+    {% include "parts/form.html" %}
+    <div class="actions">
+      <button class="button" type="submit">Отправить вопрос</button>
+      <a href="{% url 'my-tickets' %}">Вернуться к обращениям</a>
+    </div>
+  </form>
+{% endblock %}

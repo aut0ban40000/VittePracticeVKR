@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-head split-heading">
+    <div>
+      <p class="eyebrow">Обращение № {{ ticket.number }}{% if ticket.demo %} · Учебное{% endif %}</p>
+      <h1>{{ ticket.subject }}</h1>
+      <p class="lead">{{ ticket.topic }}{% if ticket.direction %} · {{ ticket.direction.title }}{% endif %}</p>
+    </div>
+    {% include "parts/ticket_status.html" %}
+  </div>
+  <div class="desk-layout">
+    <div class="desk-main">
+      <section class="section-block first-section">
+        <h2>Переписка</h2>
+        {% include "parts/thread.html" %}
+      </section>
+      {% if can_claim %}
+        <form method="post" class="actions">
+          {% csrf_token %}
+          <button name="action" value="claim" class="button" type="submit">Взять в работу</button>
+        </form>
+      {% elif can_change and can_reply %}
+        <section class="section-block">
+          <h2>Ответ</h2>
+          <form method="post" class="editor-form">
+            {% csrf_token %}
+            {% include "parts/form.html" with form=reply_form %}
+            <button type="submit" name="action" value="reply" class="button">Отправить ответ</button>
+          </form>
+        </section>
+      {% elif ticket.assignee and not can_change %}
+        <p class="note">Обращение ведет {{ ticket.assignee.first_name|default:ticket.assignee.username }}.</p>
+      {% endif %}
+      {% if can_change and options %}
+        <details class="faq-item status-editor"{% if status_form.errors %} open{% endif %}>
+          <summary>Изменить статус</summary>
+          <form method="post" class="editor-form">
+            {% csrf_token %}
+            {% include "parts/form.html" with form=status_form %}
+            <button type="submit" name="action" value="status" class="button button-outline">Сохранить статус</button>
+          </form>
+        </details>
+      {% endif %}
+      <details class="faq-item">
+        <summary>История статусов</summary>
+        <ol class="history-list">
+          {% for event in events %}
+            <li>{{ event.happened_at|date:"d.m.Y, H:i" }} · {{ event.get_current_display }} · {{ event.actor.first_name|default:event.actor.username }}</li>
+          {% endfor %}
+        </ol>
+      </details>
+    </div>
+    <aside class="desk-neighbors">
+      <h2>Другие обращения</h2>
+      <ul class="plain-rows">
+        {% for item in neighbors %}
+          <li><a href="{% url 'staff-ticket' item.key %}">{{ item.subject }}</a><small>№ {{ item.number }} · {{ item.get_status_display }}</small></li>
+        {% empty %}
+          <li>Открытых обращений больше нет.</li>
+        {% endfor %}
+      </ul>
+      <a href="{% url 'staff-home' %}">Вернуться в очередь</a>
+    </aside>
+  </div>
+{% endblock %}
