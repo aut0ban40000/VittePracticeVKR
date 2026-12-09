@@ -64,7 +64,7 @@ TEMPLATES = [{
 DATABASES = {"default": {
     "ENGINE": "django.db.backends.sqlite3",
     "NAME": os.environ.get("MUIV_SQLITE_PATH", str(BASE_DIR / "db.sqlite3")),
-    "OPTIONS": {"timeout": 12},
+    "OPTIONS": {"timeout": 12, "transaction_mode": "IMMEDIATE"},
 }}
 database_url = os.environ.get("DATABASE_URL")
 if database_url:
