@@ -118,6 +118,10 @@ def capture(browser, origin, viewport, output=None):
             page.goto(origin + "/staff/")
             question = page.get_by_role("link", name="Документы для поступления после колледжа")
             verify_screen(page, origin, question.get_attribute("href"), screenshot("staff-question"))
+            page.goto(origin + "/staff/assigned/")
+            assigned = page.get_by_role("link", name="Документы и способы подачи", exact=True)
+            verify_screen(page, origin, assigned.get_attribute("href"), screenshot("staff-compose"))
+            assert page.get_by_label("Ответ абитуриенту").is_visible()
         if role == "demo-abiturient":
             page.goto(origin + "/cabinet/questions/")
             question = page.get_by_role("link", name="Копия аттестата при подаче заявления")
@@ -210,7 +214,7 @@ def main():
                     capture(browser, origin, {"width": 1440, "height": 1000}, output)
                     capture(browser, origin, {"width": 390, "height": 844}, output)
                     journey(browser, origin)
-                    print(f"{args.engine} {browser.version}: 41 экран на каждой ширине, "
+                    print(f"{args.engine} {browser.version}: 42 экрана на каждой ширине, "
                           "клавиатура, консультация, права, DOCX/XLSX и отказ помощника — успешно.")
                     browser.close()
             except Exception:
