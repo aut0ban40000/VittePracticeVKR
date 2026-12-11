@@ -6,6 +6,8 @@ import sys
 import webbrowser
 from pathlib import Path, PurePosixPath
 from threading import Timer
+
+from muiv.local_env import load_local_env
 from zipfile import BadZipFile, ZipFile
 
 REQUIRED_PYTHON = (3, 14, 10)
@@ -36,6 +38,7 @@ def main():
     parser.add_argument("--no-browser", action="store_true", help="Не открывать стартовую страницу автоматически.")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
+    load_local_env()
     if not 1024 <= args.port <= 65535:
         parser.error("Укажите порт от 1024 до 65535.")
     if args.gigachat_example and not os.getenv("GIGACHAT_CREDENTIALS"):
