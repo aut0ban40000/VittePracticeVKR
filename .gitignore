@@ -9,3 +9,7 @@ __pycache__/
 db.sqlite3*
 staticfiles/
 test-results/
+*.git.bundle
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
