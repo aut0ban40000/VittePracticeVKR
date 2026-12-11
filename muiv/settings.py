@@ -4,7 +4,10 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from django.core.exceptions import ImproperlyConfigured
 
+from muiv.local_env import load_local_env
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_local_env()
 
 def enabled(name, default="0"):
     return os.environ.get(name, default) == "1"
