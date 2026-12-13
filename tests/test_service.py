@@ -292,3 +292,15 @@ class ServiceTests(TestCase):
             self.assertEqual([row[3] for row in rows[1:]], [mine.subject])
         finally:
             workbook.close()
+
+    def test_archive_export_contains_only_closed_tickets(self):
+        closed = self.new_ticket("Закрытая консультация")
+        self.new_ticket("Новая консультация")
+        Ticket.objects.filter(pk=closed.pk).update(status=Ticket.Status.CLOSED)
+        self.authenticate(self.staff)
+        response = self.client.get(reverse("staff-export"), {"scope": "archive"})
+        workbook = load_workbook(BytesIO(b"".join(response.streaming_content)), read_only=True)
+        try:
+            self.assertEqual([row[3] for row in list(workbook.active.values)[1:]], [closed.subject])
+        finally:
+            workbook.close()
