@@ -11,7 +11,7 @@
   </form>
   {% if result %}
     <section class="section-block article-width" aria-labelledby="assistant-result">
-      <h2 id="assistant-result">{% if result.status == "clarify" %}Нужно уточнение{% elif result.status == "handoff" %}Уточните у консультанта{% else %}Ответ по справочнику{% endif %}</h2>
+      <h2 id="assistant-result">{{ result.heading }}</h2>
       <div class="prose-text">{{ result.answer }}</div>
       {% include "parts/references.html" with references=result.sources %}
     </section>

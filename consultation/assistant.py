@@ -27,6 +27,17 @@ class Answer:
     answer: str
     sources: tuple = ()
 
+    @property
+    def heading(self):
+        return {
+            "answered": "Ответ по справочнику",
+            "clarify": "Нужно уточнение",
+            "outside": "Помощник отвечает на вопросы о поступлении",
+            "unavailable": "Помощник временно недоступен",
+            "limited": "Дневной лимит исчерпан",
+            "official": "Проверьте условия на сайте университета",
+        }.get(self.status, "Уточните у консультанта")
+
 @lru_cache(maxsize=2)
 def client_for(config):
     return GigaChat(config)
