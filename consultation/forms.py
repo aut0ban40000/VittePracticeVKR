@@ -106,7 +106,7 @@ class AssistantForm(forms.Form):
         label="Вопрос помощнику", max_length=600,
         help_text="Напишите только вопрос о поступлении. Не вводите имя, контакты и номера документов.",
         widget=forms.Textarea(attrs={"rows": 4, "maxlength": 600,
-                                     "placeholder": "Например, где посмотреть вступительные испытания?"}),
+                                     "placeholder": "Например, можно ли подать заявление через Госуслуги?"}),
     )
 
     def __init__(self, *args, **kwargs):
