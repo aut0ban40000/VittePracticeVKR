@@ -134,3 +134,10 @@ class AssistantTests(TestCase):
         self.assertContains(response, "Ответ по справочнику")
         self.assertContains(response, "Заявление можно подать через Госуслуги.")
         self.assertEqual(send.call_count, 2)
+
+    def test_outside_question_does_not_read_external_configuration(self):
+        with patch("consultation.assistant.GigaChatConfig.from_env") as config:
+            result = answer_question("Какое кино посмотреть вечером?", None)
+        config.assert_not_called()
+        self.assertEqual(result.status, "outside")
+        self.assertIn("поступлении", result.heading)

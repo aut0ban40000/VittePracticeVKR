@@ -111,17 +111,19 @@ def validate_answer(raw, allowed):
     return Answer(status, message.strip(), tuple(allowed[key] for key in dict.fromkeys(ids)))
 
 def answer_question(text, direction, study_form="", campaign=None):
-    config = GigaChatConfig.from_env()
     kind, question = anonymized_intent(text)
+    if not question:
+        return Answer("outside", "Например, спросите, можно ли подать заявление через Госуслуги.")
     fixed_links = {"price": "price_page", "calendar": "rules", "exam": "exam_list"}
     if kind in fixed_links:
         linked = tuple(Source.objects.filter(key=fixed_links[kind], official=True))
         return Answer("handoff", "Условия зависят от программы, формы и кампании. "
                       "Сверьте сведения по официальному разделу или уточните их у консультанта.", linked)
+    config = GigaChatConfig.from_env()
     if not config.credentials:
         return Answer("handoff", UNAVAILABLE)
     matches = materials(kind)
-    if not question or not matches:
+    if not matches:
         return Answer("handoff", HANDOFF)
     allowed = {source.key: source for source, _ in matches}
     context = {
