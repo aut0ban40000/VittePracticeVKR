@@ -141,3 +141,14 @@ class AssistantTests(TestCase):
         config.assert_not_called()
         self.assertEqual(result.status, "outside")
         self.assertIn("поступлении", result.heading)
+
+    def test_token_error_does_not_display_diagnostic_on_public_page(self):
+        with patch.dict("os.environ", {"GIGACHAT_CREDENTIALS": "fixture-local-key"}), patch(
+                "consultation.assistant.client_for") as factory:
+            factory.return_value.completion.side_effect = GigaChatError("Получение токена: HTTP 401")
+            with self.assertLogs("consultation.assistant", level="WARNING") as diagnostic:
+                result = answer_question("Где посмотреть документы?", None)
+        self.assertEqual(result.status, "unavailable")
+        self.assertEqual(result.answer, UNAVAILABLE)
+        self.assertIn("HTTP 401", diagnostic.output[0])
+        self.assertNotIn("HTTP 401", result.answer)

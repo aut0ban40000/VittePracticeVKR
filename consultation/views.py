@@ -129,7 +129,7 @@ def assistant(request):
             info = form.cleaned_data
             result = answer_question(info["body"], info["direction"], info["study_form"], info["campaign"])
         else:
-            result = Answer("handoff", "Лимит вопросов помощнику на сегодня достигнут. "
+            result = Answer("limited", "Лимит вопросов помощнику на сегодня достигнут. "
                                        "Вы можете отправить вопрос консультанту.")
     direction = form.cleaned_data.get("direction") if result else selected_direction(request)
     return page(request, "consultation/assistant.html", "Помощник абитуриента",

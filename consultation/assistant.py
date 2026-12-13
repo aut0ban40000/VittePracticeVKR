@@ -121,7 +121,7 @@ def answer_question(text, direction, study_form="", campaign=None):
                       "Сверьте сведения по официальному разделу или уточните их у консультанта.", linked)
     config = GigaChatConfig.from_env()
     if not config.credentials:
-        return Answer("handoff", UNAVAILABLE)
+        return Answer("unavailable", UNAVAILABLE)
     matches = materials(kind)
     if not matches:
         return Answer("handoff", HANDOFF)
@@ -140,5 +140,5 @@ def answer_question(text, direction, study_form="", campaign=None):
         ])
     except GigaChatError as error:
         logger.warning("GigaChat: %s", error)
-        return Answer("handoff", UNAVAILABLE)
+        return Answer("unavailable", UNAVAILABLE)
     return validate_answer(raw, allowed)
