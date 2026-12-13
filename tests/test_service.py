@@ -269,3 +269,12 @@ class ServiceTests(TestCase):
         response = self.client.get(reverse("staff-export"), {"status": "unexpected"})
         self.assertContains(response, "Проверьте фильтры", status_code=400)
         self.assertFalse(response.streaming)
+
+    def test_queue_search_by_ticket_number_and_empty_number_marker(self):
+        ticket = self.new_ticket("Текст заявления")
+        self.authenticate(self.staff)
+        url = reverse("staff-home")
+        result = self.client.get(url, {"q": f"№ {ticket.number}"})
+        self.assertContains(result, "Текст заявления")
+        result = self.client.get(url, {"q": "№"})
+        self.assertNotContains(result, "Текст заявления")

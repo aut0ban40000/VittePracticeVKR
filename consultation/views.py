@@ -153,12 +153,15 @@ def staff_query(request, scope):
             queryset = queryset.filter(status=status)
         if query := form.cleaned_data["q"]:
             needle = query.casefold().replace("ё", "е").lstrip("#№ ")
-            candidate_ids = [
-                pk for pk, subject, topic in queryset.values_list("pk", "subject", "topic__label")
-                if needle.isdecimal() and int(needle) == pk
-                or needle in f"{subject} {topic}".casefold().replace("ё", "е")
-            ]
-            queryset = queryset.filter(pk__in=candidate_ids)
+            if needle:
+                candidate_ids = [
+                    pk for pk, subject, topic in queryset.values_list("pk", "subject", "topic__label")
+                    if (needle.isdecimal() and int(needle) == pk)
+                    or needle in f"{subject} {topic}".casefold().replace("ё", "е")
+                ]
+                queryset = queryset.filter(pk__in=candidate_ids)
+            else:
+                queryset = queryset.none()
     return form, queryset
 
 @require_safe
