@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import Case, IntegerField, Value, When
-from django.http import Http404
+from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
@@ -176,7 +176,9 @@ def staff_export(request):
     scope = request.GET.get("scope", "queue")
     if scope not in {"queue", "assigned", "archive"}:
         raise Http404
-    _, queryset = staff_query(request, scope)
+    form, queryset = staff_query(request, scope)
+    if form.is_bound and not form.is_valid():
+        return HttpResponseBadRequest("Проверьте фильтры перед выгрузкой.")
     return export_queue(queryset)
 
 @require_http_methods(["GET", "POST"])

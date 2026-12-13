@@ -263,3 +263,9 @@ class ServiceTests(TestCase):
             with self.subTest(route=route):
                 self.assertIn("no-store", self.client.get(reverse(route)).headers["Cache-Control"])
         self.assertNotIn("no-store", self.client.get(reverse("home")).headers.get("Cache-Control", ""))
+
+    def test_invalid_export_filter_does_not_export_unfiltered_queue(self):
+        self.authenticate(self.staff)
+        response = self.client.get(reverse("staff-export"), {"status": "unexpected"})
+        self.assertContains(response, "Проверьте фильтры", status_code=400)
+        self.assertFalse(response.streaming)
