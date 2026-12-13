@@ -1,21 +1,28 @@
 import json
+import socket
 import ssl
 import time
 import uuid
+from pathlib import Path
 from threading import RLock
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import HTTPRedirectHandler, HTTPSHandler, ProxyHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
+
+from consultation.trusted_root import RUSSIAN_TRUSTED_ROOT
 
 AUTH_URL = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
 CHAT_URL = "https://api.giga.chat/v1/chat/completions"
 
+
 class GigaChatError(RuntimeError):
     pass
+
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
+
 
 class GigaChat:
     """Серверный клиент OAuth → REST. Токен хранится только в памяти процесса."""
@@ -25,10 +32,14 @@ class GigaChat:
         self.token = ""
         self.expires = 0.0
         self.lock = RLock()
-        context = ssl.create_default_context()
-        if config.ca_file:
-            context.load_verify_locations(cafile=config.ca_file)
-        self.opener = build_opener(ProxyHandler({}), NoRedirect(), HTTPSHandler(context=context))
+        try:
+            context = ssl.create_default_context()
+            context.load_verify_locations(cadata=RUSSIAN_TRUSTED_ROOT)
+            if config.ca_file and Path(config.ca_file).is_file():
+                context.load_verify_locations(cafile=config.ca_file)
+        except (OSError, ValueError):
+            raise GigaChatError("Настройка TLS: не удалось загрузить сертификат.") from None
+        self.opener = build_opener(NoRedirect(), HTTPSHandler(context=context))
 
     def _request(self, url, body, headers):
         request = Request(url, data=body, headers=headers, method="POST")
@@ -62,24 +73,47 @@ class GigaChat:
             "Content-Type": "application/json",
             "Accept": "application/json",
         })
-        return result["choices"][0]["message"]["content"]
+        content = result["choices"][0]["message"]["content"]
+        if not isinstance(content, str) or not content.strip():
+            raise GigaChatError("Модель вернула пустой ответ.")
+        return content
+
+    @staticmethod
+    def _at_stage(stage, action, *args, retry_401=False):
+        try:
+            return action(*args)
+        except HTTPError as exc:
+            if retry_401 and exc.code == 401:
+                raise
+            message = f"HTTP {exc.code}"
+        except (URLError, OSError) as exc:
+            reason = exc.reason if isinstance(exc, URLError) else exc
+            if isinstance(reason, ssl.SSLError):
+                message = "ошибка TLS"
+            elif isinstance(reason, TimeoutError):
+                message = "истекло время ожидания"
+            elif isinstance(reason, socket.gaierror):
+                message = "не удалось определить адрес сервера (DNS)"
+            else:
+                message = "сетевая ошибка"
+        except GigaChatError as exc:
+            message = str(exc)
+        except (ValueError, TypeError, KeyError, IndexError):
+            message = "неожиданный формат ответа"
+        raise GigaChatError(f"{stage}: {message}.") from None
 
     def completion(self, messages):
         if not self.config.credentials:
-            raise GigaChatError("Помощник недоступен.")
+            raise GigaChatError("В настройках нет GIGACHAT_CREDENTIALS.")
         body = json.dumps({
             "model": self.config.model,
             "messages": messages,
             "temperature": 0.15,
             "max_tokens": 550,
         }, ensure_ascii=False).encode("utf-8")
+        token = self._at_stage("Получение токена", self._authorize)
         try:
-            token = self._authorize()
-            try:
-                return self._completion(token, body)
-            except HTTPError as exc:
-                if exc.code != 401:
-                    raise
-            return self._completion(self._authorize(rejected=token), body)
-        except (URLError, OSError, ValueError, TypeError, KeyError, IndexError) as exc:
-            raise GigaChatError("Не удалось получить ответ помощника.") from exc
+            return self._at_stage("Запрос к модели", self._completion, token, body, retry_401=True)
+        except HTTPError:
+            token = self._at_stage("Обновление токена", self._authorize, token)
+        return self._at_stage("Запрос к модели", self._completion, token, body)
