@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 from dataclasses import dataclass
 from functools import lru_cache
@@ -6,6 +7,8 @@ from functools import lru_cache
 from admissions.models import FAQ, GuideEntry, Source
 from consultation.config import GigaChatConfig
 from consultation.gigachat_client import GigaChat, GigaChatError
+
+logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = (
     "Ты помощник абитуриента МУИВ. Отвечай по-русски и только на основе переданных материалов. "
@@ -72,6 +75,9 @@ def materials(kind):
 def validate_answer(raw, allowed):
     if not isinstance(raw, str) or len(raw) > 6000:
         return Answer("handoff", HANDOFF)
+    fenced = re.fullmatch(r"\s*```(?:json)?[ \t]*\r?\n(.*?)\r?\n```\s*", raw, flags=re.I | re.S)
+    if fenced:
+        raw = fenced.group(1)
     try:
         value = json.loads(raw)
     except ValueError:
@@ -119,6 +125,7 @@ def answer_question(text, direction, study_form="", campaign=None):
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ])
-    except (GigaChatError, OSError, ValueError):
+    except GigaChatError as error:
+        logger.warning("GigaChat: %s", error)
         return Answer("handoff", UNAVAILABLE)
     return validate_answer(raw, allowed)
