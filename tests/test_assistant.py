@@ -46,6 +46,7 @@ class AssistantTests(TestCase):
             "bad json", "[]",
             '{"status":"answered","answer":"Ответ","source_ids":["outside"]}',
             '{"status":"answered","answer":"https://example.com","source_ids":["commission"]}',
+            '{"status":"answered","answer":"HTTPS://example.com","source_ids":["commission"]}',
             '{"status":"answered","answer":"Ответ","source_ids":[]}',
             '{"status":"answered","answer":"50 000 ₽","source_ids":["commission"]}',
         ):
