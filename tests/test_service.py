@@ -304,3 +304,17 @@ class ServiceTests(TestCase):
             self.assertEqual([row[3] for row in list(workbook.active.values)[1:]], [closed.subject])
         finally:
             workbook.close()
+
+    def test_assistant_limit_is_per_applicant_and_blocks_provider_call(self):
+        from unittest.mock import patch
+        self.authenticate(self.applicant)
+        with override_settings(ASSISTANT_DAILY_LIMIT=1), patch("consultation.views.answer_question") as helper:
+            answer = helper.return_value
+            answer.status = "answered"
+            self.client.post(reverse("assistant"), {"body": "Что с аттестатом?"})
+            limited = self.client.post(reverse("assistant"), {"body": "Что с аттестатом?"})
+            self.assertContains(limited, "Дневной лимит исчерпан")
+            self.assertEqual(helper.call_count, 1)
+            self.authenticate(self.other)
+            self.client.post(reverse("assistant"), {"body": "Что с аттестатом?"})
+            self.assertEqual(helper.call_count, 2)
