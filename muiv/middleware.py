@@ -10,6 +10,8 @@ class ResponseHeadersMiddleware:
             "img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
         )
         response.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-        if request.path.startswith(("/cabinet/", "/staff/", "/manage/")):
+        if request.path.startswith(("/cabinet/", "/staff/", "/manage/")) or request.path in {
+            "/sign-in/", "/sign-out/", "/registration/", "/workspace/",
+        }:
             response["Cache-Control"] = "private, no-store"
         return response

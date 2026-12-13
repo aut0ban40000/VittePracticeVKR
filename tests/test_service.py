@@ -257,3 +257,9 @@ class ServiceTests(TestCase):
         self.assertTrue(consume_daily("test-bucket", 2))
         self.assertTrue(consume_daily("test-bucket", 2))
         self.assertFalse(consume_daily("test-bucket", 2))
+
+    def test_account_pages_are_not_cached(self):
+        for route in ("login", "register", "cabinet-entry"):
+            with self.subTest(route=route):
+                self.assertIn("no-store", self.client.get(reverse(route)).headers["Cache-Control"])
+        self.assertNotIn("no-store", self.client.get(reverse("home")).headers.get("Cache-Control", ""))
