@@ -278,3 +278,17 @@ class ServiceTests(TestCase):
         self.assertContains(result, "Текст заявления")
         result = self.client.get(url, {"q": "№"})
         self.assertNotContains(result, "Текст заявления")
+
+    def test_assigned_export_excludes_colleague_queue(self):
+        mine = self.new_ticket("Только мое обращение")
+        theirs = self.new_ticket("Обращение коллеги")
+        for ticket, user in ((mine, self.staff), (theirs, self.other_staff)):
+            Ticket.objects.filter(pk=ticket.pk).update(assignee=user, status=Ticket.Status.ACTIVE)
+        self.authenticate(self.staff)
+        response = self.client.get(reverse("staff-export"), {"scope": "assigned"})
+        workbook = load_workbook(BytesIO(b"".join(response.streaming_content)), read_only=True)
+        try:
+            rows = list(workbook.active.values)
+            self.assertEqual([row[3] for row in rows[1:]], [mine.subject])
+        finally:
+            workbook.close()
