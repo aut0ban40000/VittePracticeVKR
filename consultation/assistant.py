@@ -47,12 +47,14 @@ def anonymized_intent(text):
     text = text.casefold().replace("ё", "е")
     if re.search(r"копи[яию]|оригинал", text) and re.search(r"аттестат|диплом|образовани|документ", text):
         return "document", "Что в памятке сказано о копии и оригинале документа об образовании при подаче заявления?"
+    if re.search(r"куда\s+позвон|как\s+связат|номер\s+телефона", text):
+        return "contact", "Как связаться с приемной комиссией?"
     keywords = (
         ("price", r"стоимост|сколько\s+стоит|цена|тариф|оплат", "Где проверить стоимость обучения?"),
         ("calendar", r"срок|дата|дедлайн|до какого|когда", "Где проверить сроки приема?"),
         ("document", r"документ|аттестат|диплом|паспорт|копи[яию]|оригинал|снилс|фотограф",
          "Где ознакомиться с перечнем документов и условиями их подачи?"),
-        ("channel", r"госуслуг|подать|отправить|почт[аоу]|дистанционн",
+        ("channel", r"доверенн|госуслуг|подать|отправить|почт[аоу]|дистанционн",
          "Какие способы подачи документов перечислены университетом?"),
         ("exam", r"егэ|экзамен|испытани|балл", "Где проверить перечень и минимальные баллы испытаний?"),
         ("contact", r"связат|контакт|позвон|адрес|приемн[а-я]+ комисс|личн[а-я]+ прием",
@@ -102,7 +104,7 @@ def validate_answer(raw, allowed):
             or len(ids) > 8 or any(not isinstance(key, str) or key not in allowed for key in ids)
             or (status == "answered" and not ids)):
         return Answer("handoff", HANDOFF)
-    if re.search(r"https?://|www\.|\]\(|<\s*[/a-zA-Z]", message):
+    if re.search(r"https?://|www\.|\]\(|<\s*[/a-zA-Z]", message, flags=re.I):
         return Answer("handoff", HANDOFF)
     if re.search(r"\b\d[\d\s.,]{2,}\s*(?:₽|руб)|\b\d{1,2}[./]\d{1,2}[./]\d{2,4}\b", message, re.I):
         return Answer("handoff", HANDOFF)
@@ -117,7 +119,7 @@ def answer_question(text, direction, study_form="", campaign=None):
     fixed_links = {"price": "price_page", "calendar": "rules", "exam": "exam_list"}
     if kind in fixed_links:
         linked = tuple(Source.objects.filter(key=fixed_links[kind], official=True))
-        return Answer("handoff", "Условия зависят от программы, формы и кампании. "
+        return Answer("official", "Условия зависят от программы, формы и кампании. "
                       "Сверьте сведения по официальному разделу или уточните их у консультанта.", linked)
     config = GigaChatConfig.from_env()
     if not config.credentials:

@@ -64,7 +64,7 @@ class AssistantTests(TestCase):
     def test_time_sensitive_question_uses_official_link(self):
         with patch("consultation.assistant.client_for") as factory:
             result = answer_question("Какая цена в новом году?", self.direction)
-            self.assertEqual(result.status, "handoff")
+            self.assertEqual(result.status, "official")
             self.assertEqual(result.sources[0].key, "price_page")
             factory.assert_not_called()
 
@@ -152,3 +152,11 @@ class AssistantTests(TestCase):
         self.assertEqual(result.answer, UNAVAILABLE)
         self.assertIn("HTTP 401", diagnostic.output[0])
         self.assertNotIn("HTTP 401", result.answer)
+
+    def test_classifies_contact_before_submission_if_user_asks_where_to_call(self):
+        from consultation.assistant import anonymized_intent
+        self.assertEqual(anonymized_intent("Куда позвонить после подачи через Госуслуги?")[0], "contact")
+
+    def test_recognizes_power_of_attorney_without_submission_keyword(self):
+        from consultation.assistant import anonymized_intent
+        self.assertEqual(anonymized_intent("Можно ли поступить по доверенности?")[0], "channel")
