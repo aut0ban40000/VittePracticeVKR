@@ -1,13 +1,17 @@
 import json
+import ssl
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
+from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.test import TestCase
+from django.urls import reverse
 
 from admissions.models import Direction, Source
 from consultation.assistant import UNAVAILABLE, answer_question, validate_answer
 from consultation.config import GigaChatConfig
+from consultation.models import Membership
 from consultation.gigachat_client import AUTH_URL, CHAT_URL, GigaChat, GigaChatError
 
 class AssistantTests(TestCase):
@@ -86,3 +90,47 @@ class AssistantTests(TestCase):
             with self.assertRaises(GigaChatError):
                 client.completion([])
             self.assertEqual(send.call_count, 4)
+
+    def test_tls_stays_enabled_without_external_crt(self):
+        client = GigaChat(GigaChatConfig("test-authorization", ca_file="/nonexistent/muiv-root.crt"))
+        from urllib.request import HTTPSHandler
+        from consultation.trusted_root import RUSSIAN_TRUSTED_ROOT
+
+        context = next(handler._context for handler in client.opener.handlers
+                       if isinstance(handler, HTTPSHandler))
+        self.assertTrue(context.check_hostname)
+        self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
+        self.assertIn(ssl.PEM_cert_to_DER_cert(RUSSIAN_TRUSTED_ROOT.strip()),
+                      context.get_ca_certs(binary_form=True))
+
+    def test_diagnostics_name_stage_and_do_not_disclose_error_body(self):
+        client = GigaChat(GigaChatConfig("test-authorization"))
+        with patch.object(client, "_request", side_effect=URLError(TimeoutError())):
+            with self.assertRaisesRegex(GigaChatError, "Получение токена: истекло время ожидания"):
+                client.completion([])
+        rejection = HTTPError(CHAT_URL, 403, "private provider data", {}, None)
+        with patch.object(client, "_request", side_effect=[{"access_token": "temporary-token"}, rejection]):
+            with self.assertRaisesRegex(GigaChatError, "^Запрос к модели: HTTP 403\\.$"):
+                client.completion([])
+
+    def test_applicant_form_accepts_fenced_json_with_official_source(self):
+        applicant = get_user_model().objects.create_user(username="help-test")
+        Membership.objects.create(user=applicant, role=Membership.Role.APPLICANT)
+        self.client.force_login(applicant)
+        reply = json.dumps({
+            "status": "answered",
+            "answer": "Заявление можно подать через Госуслуги.",
+            "source_ids": ["commission"],
+        }, ensure_ascii=False)
+        with patch.dict("os.environ", {"GIGACHAT_CREDENTIALS": "fixture-local-key"}), patch.object(
+            GigaChat, "_request", side_effect=[
+                {"access_token": "test-token"},
+                {"choices": [{"message": {"content": f"```json\n{reply}\n```"}}]},
+            ],
+        ) as send:
+            response = self.client.post(reverse("assistant"), {
+                "body": "Можно ли подать заявление через Госуслуги?",
+            })
+        self.assertContains(response, "Ответ по справочнику")
+        self.assertContains(response, "Заявление можно подать через Госуслуги.")
+        self.assertEqual(send.call_count, 2)
