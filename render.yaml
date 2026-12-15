@@ -5,7 +5,7 @@ services:
     plan: free
     buildCommand: python -m pip install -r requirements-host.txt && python manage.py collectstatic --noinput
     startCommand: sh scripts/start_host.sh
-    healthCheckPath: /
+    healthCheckPath: /health/
     envVars:
       - key: PYTHON_VERSION
         value: 3.14.10
