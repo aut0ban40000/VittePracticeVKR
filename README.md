@@ -58,6 +58,7 @@ python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py test
 python scripts/count_lines.py
+python scripts/check_release.py
 ```
 
 Для браузерных проверок есть `scripts/browser_check.py`; скрипт запускает отдельную тестовую базу. Подробности и ограничения прогона см. в [тест-плане](docs/TEST_PLAN.md) и [результатах](docs/TEST_RESULTS.md). Настройки публичного стенда описаны в [инструкции по развертыванию](docs/DEPLOYMENT.md).
