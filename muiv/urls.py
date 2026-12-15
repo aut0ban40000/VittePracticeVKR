@@ -6,12 +6,14 @@ from console import views as console
 from consultation import accounts
 from consultation import views as consultation
 from muiv import pages
+from muiv.health import health
 
 handler403 = pages.forbidden
 handler404 = pages.not_found
 handler500 = pages.service_error
 
 urlpatterns = [
+    path("health/", health, name="health"),
     path("", admissions.home, name="home"),
     path("programs/", admissions.programs, name="programs"),
     path("programs/<str:code>/", admissions.program, name="program"),
