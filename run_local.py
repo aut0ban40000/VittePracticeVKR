@@ -6,9 +6,9 @@ import sys
 import webbrowser
 from pathlib import Path, PurePosixPath
 from threading import Timer
+from zipfile import BadZipFile, ZipFile
 
 from muiv.local_env import load_local_env
-from zipfile import BadZipFile, ZipFile
 
 REQUIRED_PYTHON = (3, 14, 10)
 HERE = Path(__file__).resolve().parent
@@ -34,18 +34,18 @@ def main():
     if sys.version_info[:3] != REQUIRED_PYTHON:
         raise SystemExit("Для этого проекта запустите Python 3.14.10.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--gigachat-example", type=Path, help="Путь к присланному ZIP, если нужен помощник.")
+    parser.add_argument("--gigachat-example", type=Path, help="ZIP с примером GigaChat, если ключ не задан в .env.")
     parser.add_argument("--no-browser", action="store_true", help="Не открывать стартовую страницу автоматически.")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
-    load_local_env()
     if not 1024 <= args.port <= 65535:
         parser.error("Укажите порт от 1024 до 65535.")
+    load_local_env()
     if args.gigachat_example and not os.getenv("GIGACHAT_CREDENTIALS"):
         try:
             import_example_key(args.gigachat_example)
         except (OSError, BadZipFile, ValueError, SyntaxError):
-            parser.error("Не удалось прочитать присланный пример GigaChat.")
+            parser.error("Не удалось прочитать архив с примером GigaChat.")
     from django.core.management import call_command
     import django
 
