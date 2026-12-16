@@ -48,9 +48,9 @@ MOBILE = {"home", "program", "documents", "cabinet", "new-question",
 
 def runtime_env(database):
     env = os.environ.copy()
-    for name in ("DATABASE_URL", "GIGACHAT_CREDENTIALS", "DJANGO_SECRET_KEY"):
-        env.pop(name, None)
-    env.update(DJANGO_LOCAL_MODE="1", DJANGO_DEBUG="0", MUIV_DEMO_MODE="1", MUIV_SQLITE_PATH=str(database))
+    # Пустые значения в окружении имеют приоритет над .env проекта.
+    env.update(DATABASE_URL="", GIGACHAT_CREDENTIALS="", DJANGO_SECRET_KEY="",
+               DJANGO_LOCAL_MODE="1", DJANGO_DEBUG="0", MUIV_DEMO_MODE="1", MUIV_SQLITE_PATH=str(database))
     return env
 
 def choose_port():
