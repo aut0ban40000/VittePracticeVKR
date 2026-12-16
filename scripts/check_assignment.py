@@ -45,7 +45,7 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root))
     with tempfile.TemporaryDirectory() as scratch:
-        os.environ.pop("DATABASE_URL", None)
+        os.environ["DATABASE_URL"] = ""
         os.environ.update(DJANGO_LOCAL_MODE="1", DJANGO_DEBUG="0", MUIV_DEMO_MODE="1",
                           MUIV_SQLITE_PATH=str(Path(scratch) / "assignment.sqlite3"),
                           DJANGO_SETTINGS_MODULE="muiv.settings")
